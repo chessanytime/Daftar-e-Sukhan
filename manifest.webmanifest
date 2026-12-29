@@ -1,0 +1,23 @@
+{
+  "name": "Mukkamal",
+  "short_name": "Mukkamal",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#102932",
+  "background_color": "#faf7ef",
+  "icons": [
+    {
+      "src": "192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
