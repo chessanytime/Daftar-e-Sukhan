@@ -133,7 +133,7 @@ iframe{border:none;position:absolute;inset:0;width:100%;height:100%}
 .track .rank,.track i{color:var(--rust);font:500 23px var(--hi)}
 #guests{margin-top:54px}
 #guests h3{margin-bottom:18px}
-@media(min-width:1500px){.sky{background-position:calc(50% + 270px) center;background-image:linear-gradient(90deg,transparent 77%,var(--ink)),url(horizon.svg);background-size:100% 100%,auto 100%}}
+@media(min-width:1500px){.sky{background-position:calc(50% + 270px) center;background-image:linear-gradient(90deg,transparent 79%,var(--ink) 100%),url(horizon.svg);background-size:910px 100%,auto 100%}}
 @media(max-width:1050px){nav{gap:17px}.sky,.mast{background-position:54% center}.mast{background-size:auto 160%;background-position:115% center}.shelf{grid-template-columns:1fr}.picks .lake{background-position:74% center}.bar{gap:14px}}
 @media(max-width:840px){
 body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}

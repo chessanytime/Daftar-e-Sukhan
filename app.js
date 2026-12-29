@@ -207,7 +207,7 @@ function listen() {
     const name = track.querySelector('strong').textContent
     for (const t of tracks) t.setAttribute('aria-current', t === track ? 'true' : 'false')
     $('trackTitle').textContent = name
-    $('credit').textContent = track.querySelector('div span').textContent
+    $('credit').textContent = track.querySelector('strong + span').textContent
     $('external').href = 'https://www.youtube.com/watch?v=' + id
     const play = element('button','▶','play')
     play.setAttribute('aria-label','Play ' + name)
@@ -229,7 +229,7 @@ function listen() {
   }
   function filter() {
     const query = clean($('find').value)
-    for (const t of tracks) t.hidden = (originals && t.dataset.original !== '1') || !clean(t.innerText || t.textContent).includes(query)
+    for (const t of tracks) t.hidden = (originals && t.dataset.original !== '1') || !clean(t.textContent + ' ' + (t.dataset.search || '')).includes(query)
     $('guests').hidden = !tracks.some(t => !t.hidden && t.closest('#guests'))
     $('none').hidden = tracks.some(t=>!t.hidden)
     const first = tracks.find(t=>!t.hidden)
