@@ -94,7 +94,7 @@ function showPoem(p) {
 
 async function load() {
   try {
-    const response = await fetch('./poems.json')
+    const response = await fetch('./poems.json?v=2', {cache: 'no-cache'})
     if (!response.ok) throw Error()
     poems = (await response.json()).naveen
     if (poems.some(p => p.type === 'Poem') && !types.includes('Poem')) {
