@@ -1,8 +1,9 @@
 const prefix = 'mukkamal-daftar-'
-const version = prefix + '4'
-const assets = ['./', './index.html', './style.css?v=4', './app.js?v=4', './poems.json?v=4',
+const version = prefix + '5'
+const assets = ['./', './index.html', './style.css?v=5', './app.js?v=5', './poems.json?v=5',
   './river.svg', './manifest.webmanifest', './192.png', './512.png']
 assets.push('./spread2.jpg', './spread4.jpg', './spread5.jpg', './nine.jpg', './nineb.jpg', './ten.jpg', './tenb.jpg', './spread1.jpg', './spread6.jpg', './spread7.jpg', './spread8.jpg')
+assets.push('./poetry.html','./read.html','./notebook.html','./listen.html','./books.html','./poet.html','./saved.html','./horizon.svg','./naveen.jpg')
 const urls = new Set(assets.map(path => new URL(path,self.registration.scope).href))
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(version).then(cache => cache.addAll(assets.map(path => new Request(new URL(path, self.registration.scope), {cache: 'reload'})))).then(() => self.skipWaiting()))

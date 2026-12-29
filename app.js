@@ -1,11 +1,32 @@
 const $ = id => document.getElementById(id)
 const dialog = document.querySelector('dialog')
 const grid = $('grid')
-const types = ['All', 'Saved']
-let current = null, size = 21
-let poems = [], filter = 'All', saved = new Set(), promptEvent
-try { saved = new Set(JSON.parse(localStorage.getItem('daftarSaved') || '[]')) } catch {}
-
+const page = document.body.dataset.page
+let size = matchMedia('(max-width: 600px)').matches ? 20 : 22
+let poems = [], saved = new Set(), promptEvent
+const clean = s => s.toLowerCase().normalize('NFD').replace(/[़,।!?]/g,'').replace(/\s+/g,' ').trim()
+function restore() {
+  try {
+    saved = new Set(JSON.parse(localStorage.getItem('daftarSaved') || '[]'))
+    size = Number(localStorage.getItem('mukkamalSize')) || size
+  } catch {}
+}
+restore()
+function toggleSave(id) {
+  if (!saved.delete(id)) saved.add(id)
+  try { localStorage.setItem('daftarSaved',JSON.stringify([...saved])) }
+  catch { alert('Saved for this visit only. Browser storage is unavailable.') }
+}
+function legacy() {
+  const key = location.hash.slice(1)
+  const names = {collections:'poetry',books:'books',stage:'listen',about:'poet',favourites:'saved'}
+  if (key.startsWith('poem/')) location.replace('read.html#' + key.slice(5))
+  else if (Object.hasOwn(names,key)) location.replace(names[key]+'.html')
+}
+if (page === 'index') {
+  legacy()
+  addEventListener('hashchange',legacy)
+}
 function element(tag, label, className) {
   const el = document.createElement(tag)
   el.textContent = label
@@ -13,42 +34,31 @@ function element(tag, label, className) {
   return el
 }
 
-function choose(type) {
-  filter = type
-  $('query').value = ''
-  render()
-}
-
-for (const type of types) {
-  const button = element('button', type)
-  button.onclick = () => choose(type)
-  $('filters').append(button)
-}
-$('saved').onclick = () => {
-  choose('Saved')
-  $('collections').scrollIntoView()
-}
-$('query').oninput = render
 
 function render() {
-  for (const btn of $('filters').children)
-    btn.setAttribute('aria-pressed', btn.textContent === filter)
-  const clean = s => s.toLowerCase().normalize('NFD').replace(/[़,।!?]/g,'').replace(/\s+/g,' ').trim()
+  if (!grid) return
   const q = clean($('query').value)
   grid.replaceChildren()
-  const list = filter === 'Saved' ? poems.filter(p => saved.has(p.id)) :
-    poems.filter(p => filter === 'All' || p.type === filter)
+  const list = poems.filter(p => page === 'saved' ? saved.has(p.id) : page !== 'notebook' || p.images)
   for (const p of list) {
     if (!clean([p.title,p.roman,p.text,p.excerpt].join(' ')).includes(q)) continue
     const card = element('div','',p.id === 'aham' ? 'card feature' : 'card')
-    const open = element('button','','open')
+    const open = element('a','','open')
     const title = element('strong',p.title)
     title.lang = 'hi'
     const label = element('small',String(poems.indexOf(p)+1).padStart(2,'0') + '  /  ' + p.roman)
     const preview = element('span',(p.text || p.excerpt).split('\n').slice(0,2).join('\n'))
     preview.lang = 'hi'
+    if (page === 'notebook') {
+      const img = element('img','','sheet')
+      img.alt = ''
+      img.src = p.images[0]
+      if (p.images[0] === 'spread8.jpg') img.classList.add('turned')
+      img.loading = 'lazy'
+      open.append(img)
+    }
     open.append(label,title,preview,element('em',p.excerpt ? 'Read excerpt →' : 'Read poem →'))
-    open.onclick = () => location.hash = '#poem/' + p.id
+    open.href = 'read.html#' + p.id
     const heart = element('button','','heart')
     function sync() {
       heart.textContent = saved.has(p.id) ? '♥' : '♡'
@@ -57,43 +67,37 @@ function render() {
     }
     sync()
     heart.onclick = () => {
-      if (!saved.delete(p.id)) saved.add(p.id)
-      try { localStorage.setItem('daftarSaved', JSON.stringify([...saved])) } catch {
-        $('detail').replaceChildren(element('h3','Saved for this visit',''),element('p','Browser storage is unavailable.'))
-        $('detail').firstChild.id = 'heading'
-        dialog.showModal()
-      }
+      toggleSave(p.id)
       sync()
-      if (filter === 'Saved') render()
+      if (page === 'saved') render()
     }
     card.append(open,heart)
     grid.append(card)
   }
-  if (!grid.children.length) grid.append(element('p',filter === 'Saved' && !list.length ?
-    'Tap the heart on a poem to keep it here on this device.' : 'No matches. Try another title or filter.'))
+  if (!grid.children.length) {
+    const empty = page === 'saved' && !list.length
+    grid.append(element('p',empty ? 'Tap the heart beside a poem to keep it here on this device.' : 'No matches. Try a different line.'))
+    if (empty) {
+      const browse = element('a','Browse poems →','next')
+      browse.href = 'poetry.html'
+      grid.append(browse)
+    }
+  }
 }
 
-dialog.addEventListener('close', () => {
-  dialog.classList.remove('reader','cosmos')
-  if (current && location.hash.startsWith('#poem/')) history.replaceState(null,'','#collections')
-  current = null
-})
 function route() {
-  const p = poems.find(item => location.hash === '#poem/' + item.id)
-  if (p) showPoem(p)
-  else if (current) dialog.close()
-}
-window.addEventListener('hashchange',route)
-
-
-function showPoem(p) {
-  current = p
-  dialog.classList.toggle('reader', Boolean(p.text))
-  dialog.classList.toggle('cosmos', p.id === 'aham')
-  const title = element('h2',p.title)
-  title.id = 'heading'
+  if (page !== 'read') return
+  const id = location.hash.slice(1) || 'aham'
+  const p = poems.find(p => p.id === id)
+  if (!p) {
+    $('poem').textContent = 'This poem was not found. Return to Poetry to browse all titles.'
+    return
+  }
+  document.title = p.title + ' · Naveen Chourey · Mukkamal'
+  document.body.classList.toggle('cosmos',p.id === 'aham')
+  const detail = $('poem')
+  const title = element('h1',p.title)
   title.lang = 'hi'
-  const detail = $('detail')
   detail.replaceChildren(element('small',p.excerpt ? 'Excerpt' : 'नवीन चौरे  /  मुकम्मल'),title,element('div',p.roman + ' · Naveen Chourey','source'))
   if (p.text || p.excerpt) {
     const verse = element('blockquote',p.text || p.excerpt)
@@ -105,6 +109,7 @@ function showPoem(p) {
       button.onclick = () => {
         size = Math.min(33,Math.max(15,size+delta))
         verse.style.fontSize = size + 'px'
+        try {localStorage.setItem('mukkamalSize',size)} catch {}
       }
       tools.append(button)
     }
@@ -112,18 +117,25 @@ function showPoem(p) {
     const mark = () => save.textContent = saved.has(p.id) ? '♥ Saved' : '♡ Save'
     mark()
     save.onclick = () => {
-      if (!saved.delete(p.id)) saved.add(p.id)
+      toggleSave(p.id)
       mark()
-      try { localStorage.setItem('daftarSaved',JSON.stringify([...saved])) }
-      catch { save.textContent = 'Session only' }
-      render()
     }
-    tools.append(save)
+    const share = element('button','Share ↗')
+    share.onclick = async () => {
+      try {
+        if (navigator.share) await navigator.share({title:p.title,url:location.href})
+        else {
+          await navigator.clipboard.writeText(location.href)
+          share.textContent = 'Copied'
+        }
+      } catch (e) { if (e.name !== 'AbortError') prompt('Copy poem link',location.href) }
+    }
+    tools.append(share,save)
     verse.style.fontSize = size + 'px'
     detail.append(tools,verse)
   }
   if (p.images) {
-    dialog.classList.add('reader')
+
     const zoom = element('button','Zoom in +','zoom')
     const pages = element('div','','pages')
     zoom.onclick = () => {
@@ -158,27 +170,91 @@ function showPoem(p) {
   }
   const next = poems[(poems.indexOf(p)+1)%poems.length]
   const link = element('a','Next  →  ' + next.title,'next')
-  link.href = '#poem/' + next.id
+  link.href = '#' + next.id
   detail.append(link)
-  if (!dialog.open) dialog.showModal()
-  dialog.scrollTop = 0
+
+  window.scrollTo(0,0)
 }
 
 async function load() {
   try {
-    const response = await fetch('./poems.json?v=4', {cache: 'no-cache'})
+    const response = await fetch('./poems.json?v=5')
     if (!response.ok) throw Error()
     poems = (await response.json()).naveen
-    route()
     render()
-    if (location.hash === '#favourites') $('saved').click()
+    route()
   } catch {
     const retry = element('button','Couldn’t load poetry. Retry')
     retry.onclick = load
-    grid.replaceChildren(retry)
+    ;(grid || $('poem')).replaceChildren(retry)
   }
 }
-load()
+if (grid) $('query').oninput = render
+if (grid || $('poem')) {
+  load()
+  addEventListener('hashchange',route)
+  addEventListener('pageshow',e => { if(e.persisted) {restore();render();route()} })
+  addEventListener('storage',()=>{restore();render();route()})
+}
+
+function listen() {
+  const tracks = [...document.querySelectorAll('.track')]
+  const controls = [...$('filters').children]
+  let selected, originals = false
+  function select(track, scroll) {
+    selected = track
+    const id = track.hash.slice(1)
+    const name = track.querySelector('strong').textContent
+    for (const t of tracks) t.setAttribute('aria-current', t === track ? 'true' : 'false')
+    $('trackTitle').textContent = name
+    $('credit').textContent = track.querySelector('div span').textContent
+    $('external').href = 'https://www.youtube.com/watch?v=' + id
+    const play = element('button','▶','play')
+    play.setAttribute('aria-label','Play ' + name)
+    play.onclick = () => {
+      const frame = element('iframe')
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0'
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
+      frame.title = name
+      frame.referrerPolicy = 'strict-origin-when-cross-origin'
+      $('screen').replaceChildren(frame)
+    }
+    $('screen').replaceChildren(play)
+    if (scroll) $('player').scrollIntoView({block:'start'})
+  }
+  function show() {
+    if (location.hash === '#top') return
+    const track = tracks.find(t => t.hash === location.hash)
+    select(track || tracks[0],Boolean(track))
+  }
+  function filter() {
+    const query = clean($('find').value)
+    for (const t of tracks) t.hidden = (originals && t.dataset.original !== '1') || !clean(t.innerText || t.textContent).includes(query)
+    $('guests').hidden = !tracks.some(t => !t.hidden && t.closest('#guests'))
+    $('none').hidden = tracks.some(t=>!t.hidden)
+    const first = tracks.find(t=>!t.hidden)
+    if (selected.hidden && first) {
+      history.replaceState(null,'',first.hash)
+      select(first,false)
+    }
+  }
+  controls.forEach((button,i) => button.onclick = () => {
+    originals = Boolean(i)
+    controls.forEach(b=>b.setAttribute('aria-pressed',b===button))
+    filter()
+  })
+  $('find').oninput = filter
+  function step(delta) {
+    const queue = tracks.filter(t=>!t.hidden)
+    if (queue.length) location.hash = queue[(queue.indexOf(selected)+delta+queue.length)%queue.length].hash
+  }
+  $('back').onclick = () => step(-1)
+  $('forward').onclick = () => step(1)
+  for (const t of tracks) t.onclick = () => { if (t.hash === location.hash) $('player').scrollIntoView() }
+  addEventListener('hashchange',show)
+  show()
+}
+if (page==='listen') listen()
 
 window.addEventListener('beforeinstallprompt', event => {
   event.preventDefault()

@@ -3,64 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#102932">
-<title>Mukkamal — Poetry of Naveen Chourey</title>
+<meta name="theme-color" content="#121116">
+<title>Home · Mukkamal — Naveen Chourey</title>
 <meta name="description" content="Explore Hindi poetry by Naveen Chourey, his performances, interviews and Kohra Ghana Hai. An independent collection.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="192.png"><link rel="apple-touch-icon" href="192.png">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=DM+Sans:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500;600&display=swap">
-<script defer src="app.js?v=4"></script>
+<script defer src="app.js?v=5"></script>
 </head>
-<body>
-<header><div class="wrap bar">
-<a class="logo" href="#"><img src="192.png" alt="" width="42" height="42">Mukkamal</a>
-<nav><a href="#collections">Poetry</a><a href="#books">Books</a><a href="#stage">Listen</a><a href="#about">The poet</a><button id="saved">♡ Saved</button></nav>
-<button id="install">↓ &nbsp; Install app</button>
+
+<body class="index" data-page="index">
+<header id="top"><div class="wrap bar">
+<a class="logo" href="./"><img src="192.png" alt="" width="42" height="42">Mukkamal</a>
+<nav aria-label="Main"><a class="to-index" href="index.html" aria-current="page">Home</a><a class="to-poetry" href="poetry.html">Poetry</a><a class="to-listen" href="listen.html">Listen</a><a class="to-books" href="books.html">Books</a><a class="to-poet" href="poet.html">The poet</a><a class="to-saved" href="saved.html">Saved</a></nav>
+<a class="mobilePoet" href="poet.html">The poet</a>
+<button id="install">↓ Install app</button>
 </div></header>
-<main>
-<section class="hero"><div class="wrap">
-<small>Naveen Chourey &nbsp; / &nbsp; मुकम्मल</small>
+<main><section class="sky"><div class="wrap intro">
+<small>The poetry of Naveen Chourey</small>
 <h1 lang="hi">नवीन चौरे</h1>
 <p lang="hi">रोशनी सूरज से ले के रात को देता रहा<br>था ज़मीं के इश्क़ में मैं चाँद था आज़ाद हूँ</p>
-<a class="cta" href="#poem/notebook-spread4">Read this poem &nbsp; →</a>
-<a class="more" href="#collections">All poems ↓</a>
-</div></section>
-<section class="wrap section" id="collections">
-<div class="row"><div><small>कविताएँ &nbsp; / &nbsp; ग़ज़लें</small><h2>Poetry</h2></div>
-<input type="search" id="query" placeholder="Search a title or a Hindi line" aria-label="Search poetry"></div>
-<div id="filters" class="row"></div>
-<div id="grid" aria-live="polite">Loading poetry…</div>
-</section>
-<section class="wrap journal">
-<div class="stack"><img src="nine.jpg" alt="" loading="lazy"><img src="spread7.jpg" alt="A handwritten copy of Rooh Jab Thakne Lage" loading="lazy"></div>
-<div><small>डायरी से &nbsp; / &nbsp; From the notebook</small>
-<h3 lang="hi">रूह जब थकने लगे</h3>
-<p lang="hi">कुनकुनी सी धूप हो और घास मिल जाये तुम्हें<br>बोझ कंधों से उतारो पीठ को सीधा करो</p>
-<a href="#poem/notebook-spread7">Read the poem →</a></div>
-</section>
-<section id="books"><div class="wrap section">
-<small>किताबें</small><h2>Bookshelf</h2>
-<div class="shelf">
-<article><div class="cover" lang="hi">कोहरा<br>घना है<span>नवीन चौरे</span></div>
-<div><small>By Naveen Chourey</small><h3>Kohra Ghana Hai</h3>
-<p>What does it mean to love a country? Chourey asks through poems on Kashmir, soldiers and the violence of a crowd.</p>
-<p>Penguin India · 2020 · 240 pages<br>Devanagari and Roman scripts</p>
-<a href="https://www.penguin.co.in/book/kohra-ghana-hai-2/">View at Penguin India ↗</a></div></article>
-<aside><small>Poetry classics · read online</small>
-<a href="https://www.gutenberg.org/ebooks/7164"><b>Gitanjali</b>Rabindranath Tagore ↗</a>
-<a href="https://www.gutenberg.org/ebooks/6519"><b>Songs of Kabir</b>Kabir · translated by Tagore ↗</a></aside>
-</div></div></section>
-<section id="stage"><div class="wrap section"><small>काव्य पाठ</small><h2>On stage</h2>
-<a href="https://www.youtube.com/watch?v=H2T4Q0lP9so" target="_blank" rel="noopener"><span lang="hi">दरमियाँ</span> <span>Darmiyaan · kalArt, 2018</span><em>▶ &nbsp; Watch ↗</em></a>
-<a href="https://www.youtube.com/watch?v=4QSIwueOSEc" target="_blank" rel="noopener"><span lang="hi">मॉब लिंचिंग</span> <span>Mob Lynching · NDTV clip, 2019</span><em>▶ &nbsp; Watch ↗</em></a>
-</div></section>
-<section class="wrap section" id="about"><small>कवि परिचय &nbsp; / &nbsp; The poet</small><h2>Naveen Chourey</h2>
-<p>For Naveen Chourey, the name <em>Mukammal</em> is a way of imagining an ideal human being. He studied engineering at IIT Delhi and credits street theatre and Jagjit Singh with drawing him to poetry.</p>
-<p>At Sahitya Aaj Tak in 2019, he spoke of breathing freely by the Narmada in Hoshangabad. Then, facing a Delhi audience, he asked them to plant trees.</p>
-<p>Among his favourite pieces to perform are <em>Pinjara</em>, <em>Aham Brahmosmi</em> and <em>Main, Wo aur Main</em>.</p>
-<a href="https://www.penguin.co.in/naveen-chourey-on-poetry-his-engineering-background-and-his-new-book/">Read the interview ↗</a> &emsp; <a href="https://www.aajtak.in/amp/literature/sahitya-aaj-tak/story/sahitya-aajtak-2019-naveen-chourey-poem-970583-2019-11-03">हिंदी में पढ़ें ↗</a></section>
-</main>
-<footer><div class="wrap row"><span>Mukkamal · An independent poetry archive</span><a href="#">Back to top ↑</a></div></footer>
+<a class="cta" href="read.html#notebook-spread4">Read this poem →</a><a class="more" href="poetry.html">All poetry ↗</a></div></section>
+<section class="wrap section"><div class="row"><h2>Selected works</h2><a href="poetry.html">Browse all →</a></div>
+<div class="picks"><a href="read.html#aham" class="eclipse"><small>01 &nbsp; / &nbsp; Aham Brahmasmi</small><strong lang="hi">अहं ब्रह्मास्मि</strong><p lang="hi">मैं श्याम-विवरों का विलय<br>मैं आदि, मैं अंतिम प्रलय</p><em>Read poem →</em></a>
+<a href="read.html#notebook-ten" class="lake"><small>02 &nbsp; / &nbsp; Waqt Ke Haathon</small><strong lang="hi">वक़्त के हाथों</strong><p lang="hi">घाव का इक नाम रख दे,<br>बात कर, अपना बना</p><em>Read poem →</em></a></div></section>
+<a class="wrap promo" href="listen.html"><img src="naveen.jpg" alt="Naveen Chourey at the microphone"><div><small>काव्य पाठ &nbsp; / &nbsp; Listen</small><h3>In Naveen’s voice</h3>20 performances from his channel</div><span>↗</span></a>
+<section class="wrap journal"><div class="stack"><img src="nine.jpg" alt=""><img src="spread7.jpg" alt="Handwritten Hindi verse"></div>
+<div><small>डायरी से &nbsp; / &nbsp; The notebook</small><h3 lang="hi">रूह जब थकने लगे</h3><p lang="hi">कुनकुनी सी धूप हो और घास मिल जाये तुम्हें<br>बोझ कंधों से उतारो पीठ को सीधा करो</p><a href="notebook.html">Explore handwritten pages →</a></div></section></main>
+<footer><div class="wrap row"><span>Mukkamal · An independent poetry archive</span><a href="notebook.html">Notebook</a><a href="poet.html">About Naveen</a><a href="#top">Back to top ↑</a></div></footer>
 <dialog aria-labelledby="heading"><form method="dialog"><button aria-label="Close">×</button></form><div id="detail"></div></dialog>
 </body></html>

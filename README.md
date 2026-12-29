@@ -6,7 +6,7 @@ Run locally with `python -m http.server 8000` and visit http://localhost:8000/. 
 
 ## Add material
 
-Add entries to the naveen array in poems.json. Use a permanent id, title, roman, type, source and text with blank lines between couplets. Use excerpt for partial pieces. An optional images array supplies reference pages behind a collapsed disclosure. Video links belong in the stage section of index.html.
+Add entries to the naveen array in poems.json. Use a permanent id, title, roman, type, source and text with blank lines between couplets. Use excerpt for partial pieces. An optional images array supplies reference pages behind a collapsed disclosure. Performances belong in listen.html. The channel rankings are a dated selection from the public Popular tab. Update view counts and date together. The official channel portrait appears on the home and poet pages.
 
 ## Offline use
 
