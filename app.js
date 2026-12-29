@@ -168,6 +168,15 @@ function route() {
     link.rel = 'noopener'
     detail.append(link)
   }
+  if (p.id === 'notebook-spread1') {
+    for (const [label,url] of [['नज़र और हिजाब ↗','https://www.instagram.com/naveenchourey/reel/DVvt--ZjDLq/'],['ज़ुबान और इंक़लाब ↗','https://www.instagram.com/naveenchourey/reel/CybbqMfItCp/']]) {
+      const excerpt = element('a',label,'igTag')
+      excerpt.href = url
+      excerpt.target = '_blank'
+      excerpt.rel = 'noopener'
+      detail.append(excerpt)
+    }
+  }
   const next = poems[(poems.indexOf(p)+1)%poems.length]
   const link = element('a','Next  →  ' + next.title,'next')
   link.href = '#' + next.id
@@ -278,3 +287,25 @@ $('install').onclick = async () => {
   dialog.showModal()
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(console.error)
+
+if (page === 'instagram') {
+  const topics = [...$('filters').children]
+  const links = [...document.querySelectorAll('.igItem')]
+  let topic = 'All'
+  function searchPosts() {
+    const q = clean($('igQuery').value)
+    let total = 0
+    for (const link of links) {
+      link.hidden = (topic !== 'All' && topic !== link.dataset.kind) || !clean(link.textContent).includes(q)
+      if (!link.hidden) total++
+    }
+    $('resultCount').textContent = total ? total + (total === 1 ? ' selection' : ' selections') + ' · Opens on Instagram' : 'No matches. Try another topic or name.'
+  }
+  for (const button of topics) button.onclick = () => {
+    topic = button.textContent
+    topics.forEach(b=>b.setAttribute('aria-pressed',b===button))
+    searchPosts()
+  }
+  $('igQuery').oninput = searchPosts
+  searchPosts()
+}

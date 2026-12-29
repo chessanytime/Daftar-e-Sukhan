@@ -180,3 +180,30 @@ blockquote{line-height:1.95}.enlarged .frame{width:940px}
 #player{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
 @media(max-width:840px){#player{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:841px) and (max-width:1120px){.sky{background-position:calc(100% + 110px) center}.mast{background-position:right center}}
+.igBanner{border-top:1px solid var(--line);padding:34px 0 50px}
+.igBanner h2{margin:8px 0 14px}
+.igBanner a,.igIntro a{color:var(--rust)}
+.igIntro{margin-bottom:34px;justify-content:flex-start;gap:18px}
+.igIntro img{width:88px;border-radius:50%;outline:1px solid #ba8244;outline-offset:4px}
+.igList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px}
+.igItem{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:27px 0;border-top:1px solid var(--line)}
+.igItem strong{font-size:23px}
+.igItem span{font-size:15px}
+.igItem em{margin-top:auto;padding-top:10px}
+.igItem:hover{text-decoration:none}
+.igItem:hover em{text-decoration:underline}
+.instagram #filters{flex-wrap:wrap}
+@media(min-width:841px) and (max-width:1040px){nav{gap:12px}.logo{font-size:25px}nav a{font-size:13px}#install{padding:8px}}
+@media(max-width:840px){.igList{grid-template-columns:repeat(2,minmax(0,1fr))}.to-ig{font-size:0}.to-ig:after{content:'Insta';font-size:13px}nav a{min-width:14%;font-size:12px}.igIntro h2{font-size:29px}.igIntro img{width:58px}.instagram #filters button{font-size:13px;padding:5px 9px}}
+@media(max-width:560px){.igList{grid-template-columns:1fr}}
+.igFeature{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;position:relative;background:linear-gradient(90deg,#121116 25%,transparent),url(river.svg) 87% 50%/cover;color:#fff6e5;min-height:280px;border-radius:10px;padding:36px 5%;margin-bottom:36px}
+.igFeature strong{font-size:36px;margin:14px 0}
+.igFeature small,.igFeature em{color:var(--gold)}
+.igFeature em{margin-top:16px}
+.igFeature:hover{text-decoration:none}
+.igFeature:hover em{text-decoration:underline}
+.igTag{display:inline-block;margin:14px 18px 12px 0;font-size:15px;color:var(--rust);font-weight:600}
+.igItem[data-kind="Readings"] small{color:#336052}
+.igItem[data-kind="Conversations"] small{color:#654583}
+@media(max-width:600px){.igFeature{background-position:77% center;background-image:linear-gradient(90deg,#121116f2,#12111666),url(river.svg)}.igFeature strong{font-size:29px}.igItem{padding:20px 0;gap:5px}}
+.igItem span{overflow-wrap:anywhere}.igIntro a{color:var(--rust)}
