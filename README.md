@@ -11,3 +11,7 @@ Add entries to the naveen array in poems.json. Use a permanent unique id for boo
 ## Offline use
 
 Install from a supporting browser over HTTPS. Saved hearts use daftarSaved in local storage on the current device. The service worker caches only this site's listed assets. External books, fonts and videos need a connection. Increment the version in sw.js when changing the asset list. Test search, heart persistence, reading dialogs and offline reload after installation.
+
+## Notebook photographs
+
+Notebook entries use opening words as search labels. Each images array lists reading order. The gallery uses selected page previews from Visual Pictures and Naveen Poetry on Photo. No full PDF is hosted. Keep the versioned URLs in index.html, app.js and sw.js consistent and add new photos to the service worker list.

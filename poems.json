@@ -1,6 +1,36 @@
 {
   "naveen": [
     {
+      "id": "notebook-spread2",
+      "title": "रात है, गहरा समंदर",
+      "roman": "Raat Hai, Gehra Samandar",
+      "type": "Notebook",
+      "source": "Handwritten copy · No. 29",
+      "images": [
+        "spread2.jpg"
+      ]
+    },
+    {
+      "id": "notebook-spread4",
+      "title": "इक सबब जो ज़िंदगी भर",
+      "roman": "Ik Sabab Jo Zindagi Bhar",
+      "type": "Notebook",
+      "source": "Handwritten copy · No. 27",
+      "images": [
+        "spread4.jpg"
+      ]
+    },
+    {
+      "id": "notebook-spread5",
+      "title": "सभी कुछ ठीक था",
+      "roman": "Sabhi Kuch Theek Tha",
+      "type": "Notebook",
+      "source": "Handwritten copy · No. 45",
+      "images": [
+        "spread5.jpg"
+      ]
+    },
+    {
       "id": "darmiyaan",
       "title": "दरमियाँ",
       "roman": "Darmiyaan",
@@ -27,6 +57,68 @@
       "source": "NDTV · 2019",
       "note": "A short news clip on a poem that shifts between the voices of a victim, the attackers and the police.",
       "url": "https://www.youtube.com/watch?v=4QSIwueOSEc"
+    },
+    {
+      "id": "notebook-nine",
+      "title": "रात काली थी",
+      "roman": "Raat Kaali Thi",
+      "type": "Notebook",
+      "source": "Handwritten copy · No. 9",
+      "images": [
+        "nine.jpg",
+        "nineb.jpg"
+      ]
+    },
+    {
+      "id": "notebook-ten",
+      "title": "वक़्त के हाथों",
+      "roman": "Waqt Ke Haathon",
+      "type": "Notebook",
+      "source": "Handwritten copy · No. 10",
+      "images": [
+        "ten.jpg",
+        "tenb.jpg"
+      ]
+    },
+    {
+      "id": "notebook-spread1",
+      "title": "चला निगाह की तरफ़",
+      "roman": "Chala Nigaah Ki Taraf",
+      "type": "Notebook",
+      "source": "Handwritten copy · No. 10",
+      "images": [
+        "spread1.jpg"
+      ]
+    },
+    {
+      "id": "notebook-spread6",
+      "title": "सँवारें और कितना",
+      "roman": "Sanwaren Aur Kitna",
+      "type": "Notebook",
+      "source": "Handwritten copy · No. 50",
+      "images": [
+        "spread6.jpg"
+      ]
+    },
+    {
+      "id": "notebook-spread7",
+      "title": "रूह जब थकने लगे",
+      "roman": "Rooh Jab Thakne Lage",
+      "type": "Notebook",
+      "source": "Handwritten copy",
+      "images": [
+        "spread7.jpg"
+      ]
+    },
+    {
+      "id": "notebook-spread8",
+      "title": "नहीं होने से होने में",
+      "roman": "Nahin Hone Se Hone Mein",
+      "type": "Notebook",
+      "source": "Handwritten copy · No. 40",
+      "images": [
+        "spread8.jpg"
+      ]
     },
     {
       "id": "pinjara",

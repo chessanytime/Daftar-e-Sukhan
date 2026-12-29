@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id)
 const dialog = document.querySelector('dialog')
 const grid = $('grid')
-const types = ['All', 'Performance', 'Excerpt', 'Poet’s notes', 'Saved']
+const types = ['All', 'Notebook', 'Performance', 'Excerpt', 'Poet’s notes', 'Saved']
 let poems = [], filter = 'All', saved = new Set(), promptEvent
 try { saved = new Set(JSON.parse(localStorage.getItem('daftarSaved') || '[]')) } catch {}
 
@@ -42,6 +42,14 @@ function render() {
     const open = element('button','','open')
     const title = element('strong',p.title)
     title.lang = 'hi'
+    if (p.images) {
+      const thumbnail = element('img','','thumbnail')
+      thumbnail.src = p.images[0]
+      thumbnail.alt = ''
+      if (p.images[0] === 'spread8.jpg') thumbnail.classList.add('sideways')
+      open.append(thumbnail)
+      card.classList.add('photo')
+    }
     open.append(element('small',p.type),title,element('span',p.roman))
     open.onclick = () => showPoem(p)
     const heart = element('button','','heart')
@@ -68,6 +76,8 @@ function render() {
     'Tap the heart on a poem to keep it here on this device.' : 'No matches. Try another title or filter.'))
 }
 
+dialog.addEventListener('close', () => dialog.classList.remove('reader'))
+
 function showPoem(p) {
   const title = element('h2',p.title)
   title.id = 'heading'
@@ -79,7 +89,28 @@ function showPoem(p) {
     verse.lang = 'hi'
     detail.append(verse)
   }
-  detail.append(element('p',p.note),element('p',p.source,'source'))
+  if (p.images) {
+    dialog.classList.add('reader')
+    const zoom = element('button','Zoom in +','zoom')
+    const pages = element('div','','pages')
+    zoom.onclick = () => {
+      const enlarged = pages.classList.toggle('enlarged')
+      zoom.textContent = enlarged ? 'Fit to screen −' : 'Zoom in +'
+      pages.scrollLeft = 0
+    }
+    for (const [index,src] of p.images.entries()) {
+      const frame = element('div','','frame')
+      const img = element('img')
+      img.src = src
+      img.alt = p.roman + ' · handwritten page ' + (index+1)
+      if (src === 'spread8.jpg') frame.classList.add('turn')
+      frame.append(img)
+      pages.append(frame)
+    }
+    detail.append(element('p',p.source + ' · Listed by opening words','source'),zoom,pages)
+  } else {
+    detail.append(element('p',p.note),element('p',p.source,'source'))
+  }
   if (p.url) {
     const link = element('a',p.type === 'Performance' ? 'Watch on YouTube ↗' :
       p.type === 'Excerpt' ? 'Read the Hindi report ↗' : 'Read the interview ↗')
@@ -94,7 +125,7 @@ function showPoem(p) {
 
 async function load() {
   try {
-    const response = await fetch('./poems.json?v=2', {cache: 'no-cache'})
+    const response = await fetch('./poems.json?v=3', {cache: 'no-cache'})
     if (!response.ok) throw Error()
     poems = (await response.json()).naveen
     if (poems.some(p => p.type === 'Poem') && !types.includes('Poem')) {
