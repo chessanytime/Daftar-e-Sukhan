@@ -1,7 +1,8 @@
 const $ = id => document.getElementById(id)
 const dialog = document.querySelector('dialog')
 const grid = $('grid')
-const types = ['All', 'Notebook', 'Performance', 'Excerpt', 'Poet’s notes', 'Saved']
+const types = ['All', 'Saved']
+let current = null, size = 21
 let poems = [], filter = 'All', saved = new Set(), promptEvent
 try { saved = new Set(JSON.parse(localStorage.getItem('daftarSaved') || '[]')) } catch {}
 
@@ -32,26 +33,22 @@ $('query').oninput = render
 function render() {
   for (const btn of $('filters').children)
     btn.setAttribute('aria-pressed', btn.textContent === filter)
-  const q = $('query').value.trim().toLowerCase().normalize()
+  const clean = s => s.toLowerCase().normalize('NFD').replace(/[़,।!?]/g,'').replace(/\s+/g,' ').trim()
+  const q = clean($('query').value)
   grid.replaceChildren()
   const list = filter === 'Saved' ? poems.filter(p => saved.has(p.id)) :
     poems.filter(p => filter === 'All' || p.type === filter)
   for (const p of list) {
-    if (![p.title,p.roman,p.source,p.text,p.excerpt].join(' ').toLowerCase().normalize().includes(q)) continue
-    const card = element('div','','card')
+    if (!clean([p.title,p.roman,p.text,p.excerpt].join(' ')).includes(q)) continue
+    const card = element('div','',p.id === 'aham' ? 'card feature' : 'card')
     const open = element('button','','open')
     const title = element('strong',p.title)
     title.lang = 'hi'
-    if (p.images) {
-      const thumbnail = element('img','','thumbnail')
-      thumbnail.src = p.images[0]
-      thumbnail.alt = ''
-      if (p.images[0] === 'spread8.jpg') thumbnail.classList.add('sideways')
-      open.append(thumbnail)
-      card.classList.add('photo')
-    }
-    open.append(element('small',p.type),title,element('span',p.roman))
-    open.onclick = () => showPoem(p)
+    const label = element('small',String(poems.indexOf(p)+1).padStart(2,'0') + '  /  ' + p.roman)
+    const preview = element('span',(p.text || p.excerpt).split('\n').slice(0,2).join('\n'))
+    preview.lang = 'hi'
+    open.append(label,title,preview,element('em',p.excerpt ? 'Read excerpt →' : 'Read poem →'))
+    open.onclick = () => location.hash = '#poem/' + p.id
     const heart = element('button','','heart')
     function sync() {
       heart.textContent = saved.has(p.id) ? '♥' : '♡'
@@ -76,18 +73,54 @@ function render() {
     'Tap the heart on a poem to keep it here on this device.' : 'No matches. Try another title or filter.'))
 }
 
-dialog.addEventListener('close', () => dialog.classList.remove('reader'))
+dialog.addEventListener('close', () => {
+  dialog.classList.remove('reader','cosmos')
+  if (current && location.hash.startsWith('#poem/')) history.replaceState(null,'','#collections')
+  current = null
+})
+function route() {
+  const p = poems.find(item => location.hash === '#poem/' + item.id)
+  if (p) showPoem(p)
+  else if (current) dialog.close()
+}
+window.addEventListener('hashchange',route)
+
 
 function showPoem(p) {
+  current = p
+  dialog.classList.toggle('reader', Boolean(p.text))
+  dialog.classList.toggle('cosmos', p.id === 'aham')
   const title = element('h2',p.title)
   title.id = 'heading'
   title.lang = 'hi'
   const detail = $('detail')
-  detail.replaceChildren(element('small',p.type),title,element('div',p.roman + ' · Naveen Chourey','source'))
+  detail.replaceChildren(element('small',p.excerpt ? 'Excerpt' : 'नवीन चौरे  /  मुकम्मल'),title,element('div',p.roman + ' · Naveen Chourey','source'))
   if (p.text || p.excerpt) {
     const verse = element('blockquote',p.text || p.excerpt)
     verse.lang = 'hi'
-    detail.append(verse)
+    const tools = element('div','','readingTools')
+    for (const delta of [-2,2]) {
+      const button = element('button',delta < 0 ? 'अ −' : 'अ +')
+      button.setAttribute('aria-label',delta < 0 ? 'Smaller text' : 'Larger text')
+      button.onclick = () => {
+        size = Math.min(33,Math.max(15,size+delta))
+        verse.style.fontSize = size + 'px'
+      }
+      tools.append(button)
+    }
+    const save = element('button')
+    const mark = () => save.textContent = saved.has(p.id) ? '♥ Saved' : '♡ Save'
+    mark()
+    save.onclick = () => {
+      if (!saved.delete(p.id)) saved.add(p.id)
+      mark()
+      try { localStorage.setItem('daftarSaved',JSON.stringify([...saved])) }
+      catch { save.textContent = 'Session only' }
+      render()
+    }
+    tools.append(save)
+    verse.style.fontSize = size + 'px'
+    detail.append(tools,verse)
   }
   if (p.images) {
     dialog.classList.add('reader')
@@ -107,9 +140,13 @@ function showPoem(p) {
       frame.append(img)
       pages.append(frame)
     }
-    detail.append(element('p',p.source + ' · Listed by opening words','source'),zoom,pages)
+    const notes = element('details')
+    notes.append(element('summary','View notebook · हस्तलिपि'),element('p',p.source,'source'),zoom,pages)
+    if (p.review) detail.append(element('p','[ … ] marks unclear handwriting. The notebook is available below.','source'))
+    detail.append(notes)
   } else {
-    detail.append(element('p',p.note),element('p',p.source,'source'))
+    if (p.note) detail.append(element('p',p.note))
+    detail.append(element('p',p.source,'source'))
   }
   if (p.url) {
     const link = element('a',p.type === 'Performance' ? 'Watch on YouTube ↗' :
@@ -119,21 +156,20 @@ function showPoem(p) {
     link.rel = 'noopener'
     detail.append(link)
   }
-  dialog.showModal()
+  const next = poems[(poems.indexOf(p)+1)%poems.length]
+  const link = element('a','Next  →  ' + next.title,'next')
+  link.href = '#poem/' + next.id
+  detail.append(link)
+  if (!dialog.open) dialog.showModal()
   dialog.scrollTop = 0
 }
 
 async function load() {
   try {
-    const response = await fetch('./poems.json?v=3', {cache: 'no-cache'})
+    const response = await fetch('./poems.json?v=4', {cache: 'no-cache'})
     if (!response.ok) throw Error()
     poems = (await response.json()).naveen
-    if (poems.some(p => p.type === 'Poem') && !types.includes('Poem')) {
-      const button = element('button','Poem')
-      button.onclick = () => choose('Poem')
-      document.getElementById('filters').append(button)
-      types.push('Poem')
-    }
+    route()
     render()
     if (location.hash === '#favourites') $('saved').click()
   } catch {

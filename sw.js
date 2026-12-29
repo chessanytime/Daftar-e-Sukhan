@@ -1,6 +1,6 @@
 const prefix = 'mukkamal-daftar-'
-const version = prefix + '3'
-const assets = ['./', './index.html', './style.css?v=3', './app.js?v=3', './poems.json?v=3',
+const version = prefix + '4'
+const assets = ['./', './index.html', './style.css?v=4', './app.js?v=4', './poems.json?v=4',
   './river.svg', './manifest.webmanifest', './192.png', './512.png']
 assets.push('./spread2.jpg', './spread4.jpg', './spread5.jpg', './nine.jpg', './nineb.jpg', './ten.jpg', './tenb.jpg', './spread1.jpg', './spread6.jpg', './spread7.jpg', './spread8.jpg')
 const urls = new Set(assets.map(path => new URL(path,self.registration.scope).href))

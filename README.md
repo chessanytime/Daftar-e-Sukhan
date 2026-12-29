@@ -6,7 +6,7 @@ Run locally with `python -m http.server 8000` and visit http://localhost:8000/. 
 
 ## Add material
 
-Add entries to the naveen array in poems.json. Use a permanent unique id for bookmarks, a Devanagari title, roman title, type (Performance, Excerpt, Poet’s notes or Poem), source, note and optional source url. Use excerpt for short extracts or text for approved full poems. Represent line breaks with \n. Keep attribution and publication permission on file. Link books in index.html. The earlier anthology is preserved in Git history at 096aa6d.
+Add entries to the naveen array in poems.json. Use a permanent id, title, roman, type, source and text with blank lines between couplets. Use excerpt for partial pieces. An optional images array supplies reference pages behind a collapsed disclosure. Video links belong in the stage section of index.html.
 
 ## Offline use
 
@@ -14,4 +14,4 @@ Install from a supporting browser over HTTPS. Saved hearts use daftarSaved in lo
 
 ## Notebook photographs
 
-Notebook entries use opening words as search labels. Each images array lists reading order. The gallery uses selected page previews from Visual Pictures and Naveen Poetry on Photo. No full PDF is hosted. Keep the versioned URLs in index.html, app.js and sw.js consistent and add new photos to the service worker list.
+Opening words label the transcribed poems. Bracketed ellipses identify uncertain handwriting. Use the photos in Visual Pictures and Naveen Poetry on Photo to proofread. The full PDF is not hosted.
