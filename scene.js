@@ -1,10 +1,10 @@
-// Each entry pairs weather with a light source in its square illustration.
+// Each entry pairs weather with a light source in its illustration.
 const worlds = [
-  ['stars','#091321','#ffc07c',.55,.25,'Space'],
+  ['stars','#091321','#ffc07c',.78,.325,'Space'],
   ['leaf','#101e1b','#f3ce7a',.73,.15,'Forest'],
   ['reflection','#0b1923','#ffc582',.76,.17,'Lake'],
   ['dust','#211619','#ffbc7d',.12,.69,'Night'],
-  ['snow','#101b2b','#ffc694',.59,.13,'Wind'],
+  ['snow','#101b2b','#ffc694',.82,.115,'Wind'],
   ['rain','#0a1d24','#ffce88',.82,.4,'Waves'],
   ['petal','#23141b','#ffb088',.23,.47,'Library'],
   ['spark','#111c22','#ffc06e',.41,.55,'Stillness'],
@@ -21,7 +21,7 @@ function atmosphere(canvas, world) {
   }))
   let w,h,frame,last=0,t=0,progress=0
   function fit(){
-    const scale=Math.min(devicePixelRatio,1.5)
+    const scale=Math.min(devicePixelRatio,canvas.clientWidth>1000?1:1.5)
     w=canvas.clientWidth
     h=canvas.clientHeight
     canvas.width=w*scale
@@ -31,7 +31,7 @@ function atmosphere(canvas, world) {
   }
   function paint(){
     ctx.clearRect(0,0,w,h)
-    const x0=w*lx,y0=h*ly,radius=w*(.19+.07*progress+.024*Math.sin(t*.81))
+    const x0=w*lx,y0=h*ly,radius=Math.min(w,h)*(.19+.07*progress+.024*Math.sin(t*.81))
     if(!radius)return
     const light=ctx.createRadialGradient(x0,y0,0,x0,y0,radius)
     light.addColorStop(0,accent+'88')
@@ -42,8 +42,8 @@ function atmosphere(canvas, world) {
     ctx.fillRect(0,0,w,h)
     if(kind==='snow'){
       const breath=(t%5)/5
-      const bx=w*(.59+.09*breath),by=h*(.71-.11*breath)
-      const vapor=ctx.createRadialGradient(bx,by,0,bx,by,w*(.024+.071*breath))
+      const bx=w*(.80-.045*breath),by=h*(.65-.095*breath)
+      const vapor=ctx.createRadialGradient(bx,by,0,bx,by,h*(.024+.071*breath))
       vapor.addColorStop(0,'#ecf7ff')
       vapor.addColorStop(1,'#ecf7ff00')
       ctx.globalAlpha=.34*Math.sin(breath*Math.PI)
@@ -54,6 +54,7 @@ function atmosphere(canvas, world) {
       const m=motes[i]
       const s=.28+m.r, wave=Math.sin(t*s+m.a)
       let x=w*m.x,y=h*m.y,r=s*1.65
+      if ((kind==='stars'||kind==='snow') && m.x<.45 && m.r>.32) continue
       ctx.globalAlpha=.35+.25*wave
       ctx.fillStyle=accent
       switch(kind){
@@ -166,7 +167,14 @@ window.openScene = function(p,print,detail){
   body.style.setProperty('--night',world[1])
   body.style.setProperty('--light',world[2])
   body.classList.add('immersive')
-  picture.src='scenes/'+print[0]+'.webp'
+  const panorama = {aham:'views/4.webp','notebook-ten':'views/5.webp'}[p.id]
+  scene.classList.toggle('panorama',Boolean(panorama))
+  picture.fetchPriority='high'
+  picture.src=panorama || 'scenes/'+print[0]+'.webp'
+  body.style.setProperty('--painting','url("'+picture.src+'")')
+  const header=document.querySelector('header')
+  const alignHeader=()=>body.style.setProperty('--headroom',Math.max(0,header.getBoundingClientRect().bottom)+'px')
+  alignHeader()
   picture.onerror=()=>{picture.onerror=null;picture.src='art/'+print[0]+'.webp'}
   scene.setAttribute('aria-label',print[1])
   scene.setAttribute('role','img')
@@ -253,6 +261,7 @@ window.openScene = function(p,print,detail){
   }
   function sync(){
     pending=null
+    if(innerWidth<=840)alignHeader()
     const top=verse.getBoundingClientRect().top
     const progress=Math.max(0,Math.min(1,(focusY()-top)/Math.max(1,verse.offsetHeight-innerHeight*.32)))
     thread.style.transform='scaleX('+progress+')'

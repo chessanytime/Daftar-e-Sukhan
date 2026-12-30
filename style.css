@@ -353,3 +353,72 @@ footer .row{gap:12px 24px}
  #install:after{content:'Install';font-size:12px}
 }
 @media(max-width:345px){.bar{gap:6px}.bar .logo{font-size:19px}#install{padding-inline:6px}}
+
+/* Tinted paper, with the strongest wash out in the margins. */
+body:not(.read){
+ --wash:#b37939;
+ background: url(fiber.svg),radial-gradient(ellipse at 0 10%,color-mix(in srgb,var(--wash) 13%,transparent),transparent 43%),
+ radial-gradient(ellipse at 100% 95%,color-mix(in srgb,var(--wash) 12%,transparent),transparent 44%),#fcf7eb;
+ background-size:180px 180px,100% 95vh,100% 95vh,auto;
+ background-repeat:repeat,no-repeat,no-repeat,no-repeat;
+ background-position:left top,left top,right bottom,left top
+}
+body.poetry,body.saved{--wash:#456d7d}
+body.notebook,body.books{--wash:#b37835}
+body.listen,body.instagram{--wash:#b65d3d}
+.poetry{--panel:url(views/0.webp)}
+.books{--panel:url(views/1.webp)}
+.listen{--panel:url(views/2.webp)}
+.instagram{--panel:url(views/3.webp)}
+.saved{--panel:url(views/4.webp)}
+.poet{--panel:url(dusk.webp)}
+.notebook{--panel:url(spread7.jpg)}
+body[data-page] .mast{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:var(--ink);
+ border-bottom:1px solid #c09055
+}
+body .mast:before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(90deg,var(--ink) 1%,#0c1927b0 29%,transparent 60%),var(--panel) no-repeat 71% 54%/cover;
+ width:min(100%,1480px);margin-left:auto
+}
+body .mast .wrap{padding:clamp(44px,5.4vw,84px) 0}
+body .mast h1{text-shadow:0 2px 20px #07122288}
+body .mast small{letter-spacing:.04em}
+body.listen .mast:before{width:min(100%,1270px);background-position:center,74% 55%}
+body.saved .mast:before{background-position:center,72% 30%}
+body.notebook .mast:before{width:min(84%,1100px);background-image:linear-gradient(90deg,var(--ink) 2%,#0c1927e6 19%,#0c19273b 90%),var(--panel);background-position:center,60% 37%}
+body.poet .mast:before{background-position:center,75% 48%}
+body:not(.read) main{min-height:calc(100svh - 155px)}
+footer{background:linear-gradient(90deg,#081724ec,#091827ed),url(views/0.webp) center 65%/cover;border-top:1px solid #c0905577}
+.picks .eclipse:before{display:none}
+.picks .eclipse{--work:url(views/4.webp)}
+.picks .lake{--work:url(views/5.webp)}
+.picks a:is(.eclipse,.lake){background:linear-gradient(90deg,#071221f5,#071221b3 42%,transparent 76%),var(--work) 68% center/cover;box-shadow:0 12px 28px #3719051f}
+.picks strong,.picks p{text-shadow:0 2px 9px #030c17}
+.index .igBanner{background:linear-gradient(90deg,#091827f5,#091827a8 42%,transparent 80%),url(views/3.webp) 70% center/cover;
+ color:var(--paper);padding:40px 5%;border-radius:10px;margin-bottom:58px}
+.igBanner small,.igBanner a{color:#ffcf98}
+.igFeature{background:linear-gradient(90deg,#071926 20%,#081628c2 47%,transparent 84%),url(scenes/02.webp) right 49%/auto 150% no-repeat,#071926}
+:is(.saved,.poetry) .card.feature{background:linear-gradient(90deg,#081724 10%,#081724eb 45%,#081724aa),url(views/4.webp) right 34%/cover}
+@media(min-width:1580px){
+ body .mast:before{right:calc((100% - 1580px)/2);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+}
+@media(max-width:840px){
+ body .mast .wrap{padding:36px 0}
+ body .mast:before{background-position:center,76% 50%;background-image:linear-gradient(90deg,#081724 1%,#081724ad 40%,transparent 75%),var(--panel)}
+ body .mast h1{font-size:clamp(34px,7.5vw,48px)}
+ body:is(.poet,.notebook,.saved) .mast h1{max-width:6em;text-wrap:balance}
+ body:is(.poet,.notebook,.saved) .mast:before{width:100%;background-position:center,77% 34%;background-image:linear-gradient(90deg,#081724f5,#081724ba 45%,transparent 93%),var(--panel)}
+ .igFeature{background-size:cover,cover,auto;background-position:center,center}
+}
+@media(max-width:560px){
+ body .mast:before,body.listen .mast:before{background-position:center,68% center}
+ body .mast .wrap{padding:42px 0}
+ body.instagram .mast:before{background-position:center,58% center}
+ body .mast small{font-size:13px;text-shadow:0 2px 7px #060f17}
+ .picks a:is(.eclipse,.lake){background-position:center,67% center;background-image:linear-gradient(90deg,#071221eb,#0712219e 55%,transparent),var(--work)}
+ .index .igBanner{padding:28px 6%;background-position:center,60% 50%}
+ .igBanner h2{max-width:6em}
+}

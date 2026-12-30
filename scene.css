@@ -72,3 +72,47 @@ body:has(.manuscript[open]){overflow:hidden}
 }
 .still .stanza,.still .stanza:before{transition:none}
 @media(prefers-reduced-motion:reduce){.stanza,.stanza:before{transition:none}}
+
+/* Carry the palette of each illustration into the space behind the words. */
+.immersive main{isolation:isolate}
+.immersive:before,.immersive:after{content:'';position:fixed;inset:0;pointer-events:none}
+.immersive:before{
+ background:var(--painting) left center/cover;
+ opacity:.13;filter:blur(3px);transform:scaleX(-1);
+ mask-image:linear-gradient(90deg,transparent 23%,#000 100%)
+}
+.immersive:after{
+ background:url(fiber.svg),radial-gradient(ellipse at 15% 25%,color-mix(in srgb,var(--light) 7%,transparent),transparent 48%);
+ opacity:.55;z-index:-1
+}
+.immersive #landscape{isolation:isolate}
+.immersive #landscape:not(.panorama){mask-image:linear-gradient(90deg,transparent,#000 25%),linear-gradient(transparent,#000 12%,#000 84%,transparent);mask-composite:intersect}
+.immersive #poem h1,.immersive .stanza{text-shadow:0 2px 9px #0009}
+.immersive .readingTools{background:color-mix(in srgb,var(--night) 84%,transparent);backdrop-filter:blur(14px)}
+.immersive .stanza.lit{color:var(--light);text-shadow:0 0 28px color-mix(in srgb,var(--light) 30%,transparent),0 1px 8px #000}
+.immersive .stanza.lit:after{content:'';position:absolute;inset:-.45em 0 -.45em -1.8em;background:linear-gradient(90deg,color-mix(in srgb,var(--light) 7%,transparent),transparent 85%);pointer-events:none;z-index:-1;mask-image:linear-gradient(transparent,#000 23%,#000 77%,transparent)}
+.immersive #poem>.next{padding:24px 0;position:relative}
+.immersive #poem>.next:after{content:'✧';position:absolute;right:0;color:var(--light);background:var(--night);top:-14px;line-height:28px;padding-left:9px}
+@media(min-width:841px){
+ .immersive #landscape.panorama{width:100%;height:100svh;top:0;transform:none}
+ .immersive #landscape.panorama>*{inset:auto 0 auto auto;top:53%;width:100%;height:auto;aspect-ratio:2;transform:translateY(-50%);max-height:109svh}
+ .immersive #landscape.panorama:after{background:linear-gradient(90deg,#050f1b70 0%,#050e1bc7 27%,#050f1b99 46%,transparent 68%),linear-gradient(var(--night),transparent 15%,transparent 77%,var(--night))}
+ .immersive #landscape.panorama{mask-image:linear-gradient(transparent calc(53svh - 25vw),#000 calc(53svh - 19vw),#000 calc(53svh + 18vw),transparent calc(53svh + 25vw))}
+ .immersive:has(.panorama) .sceneBar{right:24vw}
+ .immersive .stanza{max-width:34em}
+}
+@media(max-width:840px) and (min-height:511px){
+ .immersive{--stage:min(38svh,82vw)}
+ .immersive #landscape{top:var(--headroom,0px)}
+ .immersive #landscape:not(.panorama){mask-image:none}
+ .immersive #landscape>*{width:min(100vw,calc(var(--stage) * 1.2))}
+ .immersive #landscape.panorama>*{width:calc(var(--stage) * 2);max-width:none;height:var(--stage);aspect-ratio:2;inset:0 auto 0 50%;transform:translateX(-75%);margin:0}
+ .immersive #landscape.panorama:after{background:linear-gradient(90deg,var(--night),transparent 14%,transparent 88%,var(--night)),linear-gradient(transparent 62%,var(--night) 98%)}
+ .immersive #landscape.panorama>*{mask-image:linear-gradient(90deg,transparent 50%,black 57%,black 94%,transparent)}
+ .immersive .sceneBar{top:calc(var(--stage) - 54px + var(--headroom,0px))}
+ .immersive #reader{padding-top:var(--stage)}
+ .immersive #poem{margin-top:7px}
+ .immersive .readingTools{top:calc(var(--stage) - 1px)}
+ .immersive .stanza.lit:after{left:-5vw}
+ .immersive:before{opacity:.105;mask-image:linear-gradient(transparent 24%,black)}
+}
