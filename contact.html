@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="style.css?v=14">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=DM+Sans:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500;600&display=swap">
 <script defer src="app.js?v=14"></script>
+<link rel="stylesheet" href="grove.css?v=19">
+<script defer src="grove.js?v=19"></script>
 </head>
 
 <body class="contact" data-page="contact">
@@ -21,14 +23,14 @@
 <a class="contactLink" aria-current="page" href="contact.html">Contact</a>
 <button id="install">↓ Install app</button>
 </div></header>
-<main><section class="wrap contactPanel">
+<main><canvas id="grove" aria-hidden="true"></canvas><section class="wrap contactPanel">
 <div><small lang="hi">संपर्क &nbsp; / &nbsp; नवीन चौरे</small>
 <h1>Contact</h1>
 <p>To write to Naveen Chourey about a poem, a reading or an invitation, open his Instagram profile and choose Message.</p>
 <a href="https://www.instagram.com/naveenchourey/"><span>Instagram</span>@naveenchourey ↗</a>
 <a href="https://www.youtube.com/@MUKAMMALNaveen"><span>YouTube</span>@MUKAMMALNaveen ↗</a>
 </div>
-<img class="woodcut" src="art/11.webp" width="504" height="248" alt="A golden quill beside an inkpot">
+<div class="inkScene"><canvas id="evening" aria-hidden="true"></canvas><button id="breeze" aria-label="Pause scenery" hidden>Ⅱ</button><img class="woodcut" src="art/11.webp" width="504" height="248" alt="A golden quill beside an inkpot"></div>
 </section></main>
 <footer><div class="wrap row"><a href="instagram.html">Instagram</a><span>Mukkamal · An independent poetry archive</span><a href="notebook.html">Notebook</a><a href="poet.html">About Naveen</a><a href="contact.html">Contact</a><a href="#top">Back to top ↑</a></div></footer>
 <dialog aria-labelledby="heading"><form method="dialog"><button aria-label="Close">×</button></form><div id="detail"></div></dialog>

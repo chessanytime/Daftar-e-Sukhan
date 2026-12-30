@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="style.css?v=14">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=DM+Sans:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500;600&display=swap">
 <script defer src="app.js?v=14"></script>
+<link rel="stylesheet" href="grove.css?v=19">
+<script defer src="grove.js?v=19"></script>
 </head>
 
 <body class="notebook" data-page="notebook">
@@ -21,7 +23,7 @@
 <a class="contactLink" href="contact.html">Contact</a>
 <button id="install">↓ Install app</button>
 </div></header>
-<main><div class="mast"><div class="wrap"><small lang="hi">डायरी के पन्ने</small><h1>The notebook</h1></div></div><section class="wrap section">
+<main><canvas id="grove" aria-hidden="true"></canvas><div class="mast"><canvas id="evening" aria-hidden="true"></canvas><button id="breeze" aria-label="Pause scenery" hidden>Ⅱ</button><div class="wrap"><small lang="hi">डायरी के पन्ने</small><h1>The notebook</h1></div></div><section class="wrap section">
  <div class="row toolbar"><input type="search" id="query" placeholder="Search a title or a Hindi line" aria-label="Search poetry"><a href="poetry.html">All poetry →</a></div>
  <div id="grid" aria-live="polite">Loading poetry…</div></section></main>
 <footer><div class="wrap row"><a href="instagram.html">Instagram</a><span>Mukkamal · An independent poetry archive</span><a href="notebook.html">Notebook</a><a href="poet.html">About Naveen</a><a href="contact.html">Contact</a><a href="#top">Back to top ↑</a></div></footer>

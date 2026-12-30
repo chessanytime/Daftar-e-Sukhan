@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="style.css?v=14">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=DM+Sans:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500;600&display=swap">
 <script defer src="app.js?v=14"></script>
+<link rel="stylesheet" href="grove.css?v=19">
+<script defer src="grove.js?v=19"></script>
 </head>
 
 <body class="listen" data-page="listen">
@@ -21,7 +23,7 @@
 <a class="contactLink" href="contact.html">Contact</a>
 <button id="install">↓ Install app</button>
 </div></header>
-<main><div class="mast"><div class="wrap"><small lang="hi">काव्य पाठ</small><h1>Listen</h1></div></div><section class="wrap section">
+<main><canvas id="grove" aria-hidden="true"></canvas><div class="mast"><canvas id="evening" aria-hidden="true"></canvas><button id="breeze" aria-label="Pause scenery" hidden>Ⅱ</button><div class="wrap"><small lang="hi">काव्य पाठ</small><h1>Listen</h1></div></div><section class="wrap section">
 <div id="player"><div id="screen"></div><div class="caption"><small>Selected performance</small><h2 id="trackTitle"></h2><p id="credit"></p><a id="external" target="_blank" rel="noopener">Open on YouTube ↗</a><div class="steps"><button id="back">← Previous</button><button id="forward">Next →</button></div></div></div>
 <div class="row"><h2>Most viewed</h2><a href="https://www.youtube.com/@MUKAMMALNaveen/videos">Naveen’s channel ↗</a></div>
 <p class="source">Selected performances in YouTube’s Popular order · Rounded views on 29 December 2026 · Shorts and livestreams excluded.</p>
