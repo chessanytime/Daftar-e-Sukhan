@@ -1,12 +1,12 @@
 const prefix = 'mukkamal-daftar-'
-const version = prefix + '16'
+const version = prefix + '17'
 const assets = ['./', './index.html', './style.css?v=14', './app.js?v=14', './poems.json?v=14',
   './stage.svg', './dusk.webp', './river.svg', './manifest.webmanifest', './192.png', './512.png']
 assets.push('./spread2.jpg', './spread4.jpg', './spread5.jpg', './nine.jpg', './nineb.jpg', './ten.jpg', './tenb.jpg', './spread1.jpg', './spread6.jpg', './spread7.jpg', './spread8.jpg')
 assets.push('./poetry.html','./read.html','./notebook.html','./listen.html','./books.html','./poet.html','./saved.html','./horizon.svg','./naveen.jpg','./instagram.html')
-assets.push('./contact.html','./grove.js','./grove.css')
+assets.push('./contact.html','./grove.js?v=17','./grove.css')
 for (let i = 0; i < 12; i++) assets.push('./art/' + String(i).padStart(2,'0') + '.webp')
-assets.push('./scene.js?v=16','./scene.css?v=16','./fiber.svg')
+assets.push('./scene.js?v=17','./scene.css?v=17','./fiber.svg')
 for (let i = 0; i < 11; i++) assets.push('./scenes/' + String(i).padStart(2,'0') + '.webp')
 for (let i = 0; i < 6; i++) assets.push('./views/' + i + '.webp')
 for(let i=12;i<=21;i++) assets.push('./scenes/'+i+'.webp')

@@ -184,7 +184,11 @@ window.openScene = function(p,print,detail){
   picture.src=panorama || 'scenes/'+print[0]+'.webp'
   body.style.setProperty('--painting','url("'+picture.src+'")')
   const header=document.querySelector('header')
-  const alignHeader=()=>body.style.setProperty('--headroom',Math.max(0,header.getBoundingClientRect().bottom)+'px')
+  const footer=document.querySelector('footer')
+  const alignHeader=()=>{
+    body.style.setProperty('--footroom',Math.max(0,innerHeight-footer.getBoundingClientRect().top)+'px')
+    body.style.setProperty('--headroom',Math.max(0,header.getBoundingClientRect().bottom)+'px')
+  }
   alignHeader()
   picture.onerror=()=>{picture.onerror=null;picture.src='art/'+print[0]+'.webp'}
   scene.setAttribute('aria-label',print[1])
@@ -272,7 +276,7 @@ window.openScene = function(p,print,detail){
   }
   function sync(){
     pending=null
-    if(innerWidth<=840)alignHeader()
+    alignHeader()
     const top=verse.getBoundingClientRect().top
     const progress=Math.max(0,Math.min(1,(focusY()-top)/Math.max(1,verse.offsetHeight-innerHeight*.32)))
     thread.style.transform='scaleX('+progress+')'

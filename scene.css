@@ -146,3 +146,11 @@ body:has(.manuscript[open]){overflow:hidden}
  .immersive #landscape.panorama>*{width:110%;transform:translateX(-62%);object-fit:cover;object-position:right}
  .immersive #landscape.panorama>img{mask-image:none}
 }
+@media(min-width:841px){
+ .immersive .sceneBar{bottom:max(5vh,calc(var(--footroom,0px) + 14px))}
+}
+@media(max-width:840px){
+ .immersive #landscape{z-index:4}
+ .immersive .sceneBar{z-index:6}
+ .immersive .readingTools{z-index:2}
+}

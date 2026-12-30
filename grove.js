@@ -56,7 +56,9 @@
    glow.addColorStop(0,'#ffcc73');glow.addColorStop(1,'#ffaa4400')
    river.globalAlpha=.24+.09*sin(time*.92);river.fillStyle=glow;river.fillRect(0,0,w,h)
    river.globalAlpha=mobile?.76:.92
-   limb(river,-18,mobile?24:0,Math.min(114,w*.06),.68,5,3,true)
+   const margin=Math.max(w*.055,(w-1120)/2)
+   const span=mobile?w*.06:Math.min(114,margin*.265)
+   limb(river,-18,mobile?24:0,span,.68,span<48?4:5,3,true)
    for(let i=0;i<58;i++){
      const f=seed(i),x=moonX+(seed(i+8)-.5)*height*(.24+f*.28)+6*sin(time+i)
      river.fillStyle='#ffe5a2';river.globalAlpha=.16+.15*sin(time*2.3+i)
@@ -79,7 +81,7 @@
    for(let i=0;i<16;i++){
      const f=(seed(i)+time*(.038+seed(i+8)*.036))%1
      let x=w*(.58+.44*seed(i+25)-.18*f)+28*sin(i+f*8)
-     if(i<4)x=w*.055*seed(i)+16*sin(i+f*9)
+     if(i<4)x=margin*.68*seed(i)+10*sin(i+f*9)
      river.globalAlpha=.89*sin(PI*f)
      leaf(river,x,h*f,time*.85+i,.34+.48*seed(i+7),i%2?'#f3a449':'#dc792c')
    }
