@@ -21,7 +21,13 @@ const worlds = [
   ['dust','#241416','#ffaa68',.58,.36],
   ['leaf','#0d231c','#ffda8e',.61,.26],
   ['stars','#0b192d','#ffe0b4',.52,.25],
-  ['leaf','#271d12','#ffcf7e',.65,.32]
+  ['leaf','#271d12','#ffcf7e',.65,.32],
+  ['dust','#291614','#ffb26e',.64,.23],
+  ['spark','#101d30','#ffc686',.78,.19],
+  ['stars','#1d1719','#ffe3aa',.56,.13],
+  ['petal','#2d1117','#ffa567',.83,.41],
+  ['firefly','#0e1731','#ffd988',.56,.3],
+  ['spark','#0a1624','#ffac61',.36,.82]
 ]
 
 function atmosphere(canvas, world) {
@@ -180,6 +186,13 @@ window.openScene = function(p,print,detail){
   body.classList.add('immersive')
   const panorama = {aham:'views/4.webp','notebook-ten':'views/5.webp'}[p.id]
   scene.classList.toggle('panorama',Boolean(panorama))
+  picture.hidden=false
+  picture.onerror=()=>{
+    const hide=()=>{picture.hidden=true}
+    if (Number(print[0])>=12) return hide()
+    picture.onerror=hide
+    picture.src='art/'+print[0]+'.webp'
+  }
   picture.fetchPriority='high'
   picture.src=panorama || 'scenes/'+print[0]+'.webp'
   body.style.setProperty('--painting','url("'+picture.src+'")')
@@ -190,7 +203,6 @@ window.openScene = function(p,print,detail){
     body.style.setProperty('--headroom',Math.max(0,header.getBoundingClientRect().bottom)+'px')
   }
   alignHeader()
-  picture.onerror=()=>{picture.onerror=null;picture.src='art/'+print[0]+'.webp'}
   scene.setAttribute('aria-label',print[1])
   scene.setAttribute('role','img')
   scene.removeAttribute('aria-hidden')

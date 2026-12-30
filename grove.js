@@ -10,7 +10,7 @@
  const {sin,cos,PI}=Math
  const seed=i=>Math.abs(sin(i*52.28+1.13)*4398)%1
  function resize(c){
-   const scale=Math.min(devicePixelRatio,1.5)
+   const scale=c===page?1:Math.min(devicePixelRatio,1.5)
    c.width=c.clientWidth*scale;c.height=c.clientHeight*scale
    c.getContext('2d').setTransform(scale,0,0,scale,0,0)
  }
@@ -213,12 +213,13 @@
    c.restore()
  }
 
- function paint(){
+ let lastPaper=-1
+ function paint(force=true){
    if(showRiver){if(home)drawRiver();else vignette()}
-   if(showGrove)drawPaper()
+   if(showGrove && (force || time-lastPaper>=.095)){drawPaper();lastPaper=time}
  }
  function tick(now){
-   if(now-last>=(home?40:50)){time+=Math.min(80,now-last)/1000;last=now;paint()}
+   if(now-last>=(showRiver?(home?40:50):100)){time+=Math.min(150,now-last)/1000;last=now;paint(false)}
    frame=requestAnimationFrame(tick)
  }
  function sync(){
@@ -238,7 +239,7 @@
  addEventListener('resize',()=>{resize(page);measure();check();paint()})
  if(!home){
    document.fonts.ready.then(()=>{measure();paint()})
-   if(section==='saved')new MutationObserver(paint).observe(document.getElementById('grid'),{childList:true})
+   if(section==='saved')new MutationObserver(()=>paint()).observe(document.getElementById('grid'),{childList:true})
  }
  check();sync()
 })()

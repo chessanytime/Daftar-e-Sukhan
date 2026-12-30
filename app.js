@@ -36,6 +36,12 @@ function element(tag, label, className) {
 
 
 const prints = {
+  'geet-shayad':['27','Embers and smoke rise into a starry forest sky'],
+  'geet-bol':['26','Fireflies above a crowd in a city street'],
+  'geet-gandhari':['25','Blindfolded Gandhari in a palace courtyard'],
+  'geet-maun':['24','A golden quill and ink beneath a moonlit arch'],
+  'geet-poochhna':['23','A woman holds a glass bottle to the dawn'],
+  'geet-achchhi':['22','A father and daughter play with shadows at sunset'],
   'geet-khuda': ['12','Two figures across a river under a crescent moon'],
   'geet-zid': ['13','A traveller with a sapling beneath a peepal tree'],
   'geet-khwaab': ['14','A sea reflected in an eye with a luminous tear'],
@@ -61,17 +67,27 @@ const prints = {
 function illustration(p, preview = false) {
   const [file, description] = prints[p.id]
   const art = element('img','','woodcut')
+  art.decoding = "async"
+  if (preview) art.loading = "lazy"
   art.src = (Number(file)>=12 ? 'scenes/' : 'art/') + file + '.webp'
   art.alt = preview ? '' : description
   art.width = 504
   art.height = 248
-  if (preview) art.loading = 'lazy'
   return art
 }
 
-const cardTints=['#081724','#12291f','#072434','#2e1b1a','#111f35','#08252d','#30161e','#1a252a','#102b27','#30201b','#18291a',null,'#092629','#31210d','#091d32','#381e19','#0d262f','#241931','#301a1b','#12251c','#0c1a30','#272014']
+const cardTints=['#081724','#12291f','#072434','#2e1b1a','#111f35','#08252d','#30161e','#1a252a','#102b27','#30201b','#18291a',null,'#092629','#31210d','#091d32','#381e19','#0d262f','#241931','#301a1b','#12251c','#0c1a30','#272014','#31191b','#101f34','#1e1916','#32141a','#101934','#111a28']
+
+const paintings = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
+  for (const {target,isIntersecting} of entries) {
+    if (!isIntersecting) continue
+    target.style.backgroundImage = target.dataset.painting
+    paintings.unobserve(target)
+  }
+}, {rootMargin:'280px 0px'}) : null
 
 function render() {
+  paintings?.disconnect()
   if (!grid) return
   const q = clean($('query').value)
   grid.replaceChildren()
@@ -93,7 +109,10 @@ function render() {
       card.style.backgroundColor=cardTints[Number(code)] || '#0a1d2a'
       card.setAttribute('data-art',code)
       const layer=element('div','','painting')
-      layer.style.backgroundImage='url("'+backdrop+'")'
+      if (paintings) {
+        layer.dataset.painting='url("'+backdrop+'")'
+        paintings.observe(layer)
+      } else layer.style.backgroundImage='url("'+backdrop+'")'
       layer.setAttribute('aria-hidden','true')
       backdropLayer=layer
     }
@@ -156,7 +175,7 @@ function route() {
   const title = element('h1',p.title)
   title.lang = 'hi'
   detail.replaceChildren(element('small',p.excerpt ? 'Excerpt' : 'नवीन चौरे  /  मुकम्मल'),title,element('div',p.roman + ' · Naveen Chourey','source'))
-  if (prints[p.id]) detail.append(illustration(p))
+  if (prints[p.id] && (!window.openScene || prints[p.id][0]==="11")) detail.append(illustration(p))
   if (p.text || p.excerpt) {
     const verse = element('blockquote',p.text || p.excerpt)
     verse.lang = 'hi'
@@ -248,7 +267,7 @@ function route() {
 
 async function load() {
   try {
-    const response = await fetch('./poems.json?v=14')
+    const response = await fetch('./poems.json?v=20')
     if (!response.ok) throw Error()
     poems = (await response.json()).naveen
     render()
@@ -407,7 +426,7 @@ async function rotateCouplets() {
   const toggle = $("rotation")
   let slides = Array.from(verses.children)
   try {
-    const response = await fetch('./poems.json?v=14')
+    const response = await fetch('./poems.json?v=20')
     if (response.ok) {
       const selection = selectVerses((await response.json()).naveen)
       if (selection.length > 1) {
