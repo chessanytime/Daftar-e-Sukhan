@@ -11,6 +11,8 @@
 <link rel="icon" href="192.png"><link rel="apple-touch-icon" href="192.png">
 <link rel="stylesheet" href="style.css?v=14">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=DM+Sans:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500;600&display=swap">
+<link rel="stylesheet" href="grove.css">
+<script defer src="grove.js"></script>
 <script defer src="app.js?v=14"></script>
 </head>
 
@@ -22,7 +24,7 @@
 <a class="contactLink" href="contact.html">Contact</a>
 <button id="install">↓ Install app</button>
 </div></header>
-<main><section class="sky"><div class="wrap intro">
+<main><canvas id="grove" aria-hidden="true"></canvas><section class="sky"><canvas id="evening" aria-hidden="true"></canvas><button id="breeze" aria-label="Pause scenery">Ⅱ</button><div class="wrap intro">
 <small>The poetry of Naveen Chourey</small>
 <h1 lang="hi">नवीन चौरे</h1>
 <div id="couplets" lang="hi" aria-live="off">

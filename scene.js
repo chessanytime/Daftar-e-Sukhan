@@ -194,7 +194,7 @@ window.openScene = function(p,print,detail){
   const byline=detail.querySelector('small')
   byline.textContent=p.book ? 'नवीन चौरे  ·  गूँगों के गीत'+(p.excerpt?'  ·  अंश':'') : p.excerpt?'नवीन चौरे  ·  अंश':'नवीन चौरे  ·  मुकम्मल'
   byline.lang='hi'
-  const lines=verse.textContent.trim().split(/\n\s*\n/).map(text=>element('span',text,'stanza'))
+  const lines=verse.textContent.trim().split(/\n\s*\n/).map(text=>element('span',text,text==='…'?'stanza omission':'stanza'))
   verse.replaceChildren(...lines)
   const tools=detail.querySelector('.readingTools')
   const notes=detail.querySelector('details')

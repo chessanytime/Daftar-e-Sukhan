@@ -1,0 +1,10 @@
+.index main,.index .sky{position:relative;isolation:isolate}
+#grove,#evening{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;z-index:-1}
+#grove{position:fixed;height:100vh}
+#breeze{position:absolute;right:18px;bottom:15px;width:44px;border-radius:50%;border:1px solid #f4c67f77;background:#061320b0;color:#ffe9c1;font-size:14px;z-index:1}
+#breeze:hover{background:#10263a;text-decoration:none}
+@media(max-width:840px){
+ #evening{height:clamp(240px,58vw,340px);top:auto}
+ .index .sky:before{z-index:-2}
+ #breeze{right:10px;bottom:10px}
+}
