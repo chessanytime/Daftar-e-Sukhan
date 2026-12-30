@@ -112,6 +112,7 @@ function render() {
 
 function route() {
   if (page !== 'read') return
+  if (window.clearScene) window.clearScene()
   const id = location.hash.slice(1) || 'aham'
   const p = poems.find(p => p.id === id)
   if (!p) {
@@ -211,6 +212,7 @@ function route() {
   detail.append(link)
 
   window.scrollTo(0,0)
+  if (window.openScene) window.openScene(p,prints[p.id],detail)
 }
 
 async function load() {
