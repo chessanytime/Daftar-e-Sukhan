@@ -35,6 +35,30 @@ function element(tag, label, className) {
 }
 
 
+const prints = {
+  aham: ['00','A figure made of stars beneath a spiral galaxy'],
+  'notebook-spread7': ['01','Resting in the sunlight under a tree'],
+  'notebook-spread4': ['02','Birds escaping an open cage by moonlight'],
+  'notebook-spread5': ['03','A reader alone beside a moonlit window'],
+  'notebook-ten': ['04','A wolf tending its wounded paw at sunrise'],
+  'notebook-spread2': ['05','A small boat in a storm at sea'],
+  'notebook-spread1': ['06','A rose in bloom between the pages of a book'],
+  'notebook-spread6': ['07','An inner light reflected in a mirror'],
+  'notebook-nine': ['08','Fireflies illuminating a spiderweb at dawn'],
+  'notebook-spread8': ['09','A traveller follows a river through autumn leaves'],
+  ped: ['10','Hands holding a young tree']
+}
+function illustration(p, preview = false) {
+  const [file, description] = prints[p.id]
+  const art = element('img','','woodcut')
+  art.src = 'art/' + file + '.webp'
+  art.alt = preview ? '' : description
+  art.width = 504
+  art.height = 248
+  if (preview) art.loading = 'lazy'
+  return art
+}
+
 function render() {
   if (!grid) return
   const q = clean($('query').value)
@@ -57,6 +81,7 @@ function render() {
       img.loading = 'lazy'
       open.append(img)
     }
+    if (page !== 'notebook' && prints[p.id]) open.append(illustration(p,true))
     open.append(label,title,preview,element('em',p.excerpt ? 'Read excerpt →' : 'Read poem →'))
     open.href = 'read.html#' + p.id
     const heart = element('button','','heart')
@@ -99,6 +124,7 @@ function route() {
   const title = element('h1',p.title)
   title.lang = 'hi'
   detail.replaceChildren(element('small',p.excerpt ? 'Excerpt' : 'नवीन चौरे  /  मुकम्मल'),title,element('div',p.roman + ' · Naveen Chourey','source'))
+  if (prints[p.id]) detail.append(illustration(p))
   if (p.text || p.excerpt) {
     const verse = element('blockquote',p.text || p.excerpt)
     verse.lang = 'hi'
@@ -317,11 +343,58 @@ if (page === 'instagram') {
   searchPosts()
 }
 
-function rotateCouplets() {
+function selectVerses(collection) {
+  const selected = new Map()
+  for (const poem of collection) {
+    const stanzas = (poem.text || poem.excerpt || '').trim().split(/\n\s*\n/)
+    for (const [i, stanza] of stanzas.entries()) {
+      if (stanza.includes('[')) continue
+      const lines = stanza.split('\n')
+      const add = pair => selected.set(pair.join('\n'),poem.id)
+      if (lines.length === 2) add(lines)
+      // Standalone pairs from seven four-line stanzas of Aham Brahmasmi.
+      if (poem.id === 'aham' && lines.length === 4 && [3,4,5,6,7,18,19].includes(i)) {
+        add(lines.slice(0,2))
+        add(lines.slice(2))
+      }
+    }
+  }
+  return [...selected].map(([text,id]) => {
+    const slide = element('p',text)
+    slide.dataset.poem = id
+    slide.hidden = true
+    return slide
+  })
+}
+
+async function rotateCouplets() {
   const verses = $('couplets')
   const controls = $('verseControls')
-  const [previous, count, next, toggle] = controls.children
-  const slides = Array.from(verses.children)
+  const [previous, next, toggle] = controls.children
+  let slides = Array.from(verses.children)
+  try {
+    const response = await fetch('./poems.json?v=5')
+    if (response.ok) {
+      const selection = selectVerses((await response.json()).naveen)
+      if (selection.length > 1) {
+        slides = selection
+        verses.replaceChildren(...slides)
+      }
+    }
+  } catch { /* The bundled selection also works without the archive. */ }
+  function shuffled(last) {
+    const list = slides.slice()
+    for (let i = list.length - 1; i > 0; --i) {
+      const j = Math.floor(Math.random() * (i + 1))
+      const tmp = list[i]
+      list[i] = list[j]
+      list[j] = tmp
+    }
+    if (list[0] === last) list.push(list.shift())
+    return list
+  }
+  const queue = shuffled()
+  let current
   const read = $('readCouplet')
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
   let paused = motion.matches
@@ -335,11 +408,23 @@ function rotateCouplets() {
     }
   }
   function show(delta) {
-    index = (index + delta + slides.length) % slides.length
-    const current = slides[index]
-    slides.forEach(slide => slide.setAttribute('aria-hidden',slide !== current))
+    index += delta
+    if (index < 0) {
+      queue.unshift(...shuffled(current).reverse())
+      index += slides.length
+    } else if (index === queue.length) {
+      queue.push(...shuffled(current))
+    }
+    if (queue.length > slides.length * 3) {
+      if (delta > 0) {
+        queue.splice(0,slides.length)
+        index -= slides.length
+      } else queue.splice(-slides.length)
+    }
+    if (current) current.setAttribute('aria-hidden',true)
+    current = queue[index]
+    current.setAttribute('aria-hidden',false)
     read.href = 'read.html#' + current.dataset.poem
-    count.textContent = (index + 1) + ' / ' + slides.length
     schedule()
   }
   function setPaused(value) {
@@ -355,6 +440,7 @@ function rotateCouplets() {
   motion.addEventListener('change', () => setPaused(motion.matches))
   document.addEventListener('visibilitychange',schedule)
   for (const event of ['mouseenter','mouseleave','focus','blur']) read.addEventListener(event,schedule)
+  slides.forEach(slide => slide.setAttribute('aria-hidden',true))
   setPaused(paused)
   show(0)
   slides.forEach(slide => slide.hidden = false)
