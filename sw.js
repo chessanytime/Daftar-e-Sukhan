@@ -1,11 +1,11 @@
 const prefix = 'mukkamal-daftar-'
-const version = prefix + '20'
+const version = prefix + '21'
 const artwork = prefix + 'art-v1'
-const assets = ['./', './index.html', './style.css?v=14', './app.js?v=20', './poems.json?v=20',
+const assets = ['./', './index.html', './style.css?v=14', './app.js?v=21', './poems.json?v=21',
   './stage.svg', './river.svg', './manifest.webmanifest', './192.png', './512.png',
   './poetry.html','./read.html','./notebook.html','./listen.html','./books.html','./poet.html',
   './saved.html','./horizon.svg','./instagram.html','./contact.html','./grove.js?v=20',
-  './grove.css?v=19','./scene.js?v=20','./scene.css?v=18','./fiber.svg']
+  './grove.css?v=19','./scene.js?v=21','./scene.css?v=18','./fiber.svg']
 const urls = new Set(assets.map(path => new URL(path,self.registration.scope).href))
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(version).then(cache => cache.addAll(

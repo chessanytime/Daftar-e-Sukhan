@@ -27,7 +27,9 @@ const worlds = [
   ['stars','#1d1719','#ffe3aa',.56,.13],
   ['petal','#2d1117','#ffa567',.83,.41],
   ['firefly','#0e1731','#ffd988',.56,.3],
-  ['spark','#0a1624','#ffac61',.36,.82]
+  ['spark','#0a1624','#ffac61',.36,.82],
+  ['dust','#29151b','#ffbd6c',.62,.36],
+  ['stars','#06192a','#ffdc86',.5,.28]
 ]
 
 function atmosphere(canvas, world) {

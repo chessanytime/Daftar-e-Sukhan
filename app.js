@@ -36,6 +36,8 @@ function element(tag, label, className) {
 
 
 const prints = {
+  'geet-bhumika':['28','Loose manuscript pages take flight above sacks of discarded poems at sunset'],
+  'geet-antim':['29','An ancient ocean teeming with fish beneath a spiral galaxy'],
   'geet-shayad':['27','Embers and smoke rise into a starry forest sky'],
   'geet-bol':['26','Fireflies above a crowd in a city street'],
   'geet-gandhari':['25','Blindfolded Gandhari in a palace courtyard'],
@@ -76,7 +78,7 @@ function illustration(p, preview = false) {
   return art
 }
 
-const cardTints=['#081724','#12291f','#072434','#2e1b1a','#111f35','#08252d','#30161e','#1a252a','#102b27','#30201b','#18291a',null,'#092629','#31210d','#091d32','#381e19','#0d262f','#241931','#301a1b','#12251c','#0c1a30','#272014','#31191b','#101f34','#1e1916','#32141a','#101934','#111a28']
+const cardTints=['#081724','#12291f','#072434','#2e1b1a','#111f35','#08252d','#30161e','#1a252a','#102b27','#30201b','#18291a',null,'#092629','#31210d','#091d32','#381e19','#0d262f','#241931','#301a1b','#12251c','#0c1a30','#272014','#31191b','#101f34','#1e1916','#32141a','#101934','#111a28','#28161a','#071b2e']
 
 const paintings = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
   for (const {target,isIntersecting} of entries) {
@@ -100,7 +102,7 @@ function render() {
   if(geet)list.sort((a,b)=>(a.pdfPage||999)-(b.pdfPage||999))
   for (const p of list) {
     if(geet && p.book!=='geet') continue
-    if (!clean([p.title,p.roman,p.text,p.excerpt].join(' ')).includes(q)) continue
+    if (!clean([p.title,p.roman,p.text,p.excerpt,p.keywords].join(' ')).includes(q)) continue
     const card = element('div','',page==='notebook' ? 'card' : 'card feature')
     let backdropLayer
     if(page!=='notebook' && prints[p.id]) {
@@ -267,7 +269,7 @@ function route() {
 
 async function load() {
   try {
-    const response = await fetch('./poems.json?v=20')
+    const response = await fetch('./poems.json?v=21')
     if (!response.ok) throw Error()
     poems = (await response.json()).naveen
     render()
@@ -426,7 +428,7 @@ async function rotateCouplets() {
   const toggle = $("rotation")
   let slides = Array.from(verses.children)
   try {
-    const response = await fetch('./poems.json?v=20')
+    const response = await fetch('./poems.json?v=21')
     if (response.ok) {
       const selection = selectVerses((await response.json()).naveen)
       if (selection.length > 1) {
