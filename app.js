@@ -149,12 +149,14 @@ function route() {
       img.src = src
       img.alt = p.roman + ' · handwritten page ' + (index+1)
       if (src === 'spread8.jpg') frame.classList.add('turn')
+      img.onclick = () => zoom.click()
       frame.append(img)
       pages.append(frame)
     }
     const notes = element('details')
-    notes.append(element('summary','View notebook · हस्तलिपि'),element('p',p.source,'source'),zoom,pages)
-    if (p.review) detail.append(element('p','[ … ] marks unclear handwriting. The notebook is available below.','source'))
+    notes.open = matchMedia('(min-width: 1000px)').matches
+    notes.append(element('summary','हस्तलिपि · Notebook'),element('p',p.source,'source'),zoom,pages)
+    if (p.review) detail.append(element('p','[ … ] marks unclear handwriting. Open the notebook to compare.','source'))
     detail.append(notes)
   } else {
     if (p.note) detail.append(element('p',p.note))
@@ -228,7 +230,12 @@ function listen() {
       frame.referrerPolicy = 'strict-origin-when-cross-origin'
       $('screen').replaceChildren(frame)
     }
-    $('screen').replaceChildren(play)
+    const poster = element('img','','poster')
+    poster.alt = ''
+    poster.referrerPolicy = 'no-referrer'
+    poster.onerror = () => poster.remove()
+    poster.src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'
+    $('screen').replaceChildren(poster,play)
     if (scroll) $('player').scrollIntoView({block:'start'})
   }
   function show() {
