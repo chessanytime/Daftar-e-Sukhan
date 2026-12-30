@@ -370,7 +370,8 @@ function selectVerses(collection) {
 async function rotateCouplets() {
   const verses = $('couplets')
   const controls = $('verseControls')
-  const [previous, next, toggle] = controls.children
+  const [previous, next] = controls.querySelectorAll('button')
+  const toggle = $("rotation")
   let slides = Array.from(verses.children)
   try {
     const response = await fetch('./poems.json?v=5')
