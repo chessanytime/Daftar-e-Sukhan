@@ -154,3 +154,4 @@ body:has(.manuscript[open]){overflow:hidden}
  .immersive .sceneBar{z-index:6}
  .immersive .readingTools{z-index:2}
 }
+@media(max-width:840px){.immersive main{isolation:auto}.immersive #landscape{z-index:3}}
