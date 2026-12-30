@@ -316,3 +316,48 @@ if (page === 'instagram') {
   $('igQuery').oninput = searchPosts
   searchPosts()
 }
+
+function rotateCouplets() {
+  const verses = $('couplets')
+  const controls = $('verseControls')
+  const [previous, count, next, toggle] = controls.children
+  const slides = Array.from(verses.children)
+  const read = $('readCouplet')
+  const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  let paused = motion.matches
+  let index = 0
+  let timer
+
+  function schedule() {
+    clearTimeout(timer)
+    if (!paused && !document.hidden && !read.matches(':hover, :focus')) {
+      timer = setTimeout(() => show(1), 10000)
+    }
+  }
+  function show(delta) {
+    index = (index + delta + slides.length) % slides.length
+    const current = slides[index]
+    slides.forEach(slide => slide.setAttribute('aria-hidden',slide !== current))
+    read.href = 'read.html#' + current.dataset.poem
+    count.textContent = (index + 1) + ' / ' + slides.length
+    schedule()
+  }
+  function setPaused(value) {
+    paused = value
+    toggle.textContent = paused ? '▶ Play' : 'Ⅱ Pause'
+    toggle.setAttribute('aria-label', paused ? 'Start couplet rotation' : 'Pause couplet rotation')
+    verses.setAttribute('aria-live',paused ? 'polite' : 'off')
+    schedule()
+  }
+  previous.onclick = () => show(-1)
+  next.onclick = () => show(1)
+  toggle.onclick = () => setPaused(!paused)
+  motion.addEventListener('change', () => setPaused(motion.matches))
+  document.addEventListener('visibilitychange',schedule)
+  for (const event of ['mouseenter','mouseleave','focus','blur']) read.addEventListener(event,schedule)
+  setPaused(paused)
+  show(0)
+  slides.forEach(slide => slide.hidden = false)
+  controls.hidden = false
+}
+if ($('couplets')) rotateCouplets()

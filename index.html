@@ -9,9 +9,9 @@
 <meta name="description" content="Explore Hindi poetry by Naveen Chourey, his performances, interviews and Kohra Ghana Hai. An independent collection.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="192.png"><link rel="apple-touch-icon" href="192.png">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=DM+Sans:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500;600&display=swap">
-<script defer src="app.js?v=8"></script>
+<script defer src="app.js?v=9"></script>
 </head>
 
 <body class="index" data-page="index">
@@ -24,8 +24,24 @@
 <main><section class="sky"><div class="wrap intro">
 <small>The poetry of Naveen Chourey</small>
 <h1 lang="hi">नवीन चौरे</h1>
-<p lang="hi">रोशनी सूरज से ले के रात को देता रहा<br>था ज़मीं के इश्क़ में मैं चाँद था आज़ाद हूँ</p>
-<a class="cta" href="read.html#notebook-spread4">Read this poem →</a><a class="more" href="poetry.html">All poetry ↗</a></div></section>
+<div id="couplets" lang="hi" aria-live="off">
+<p data-poem="notebook-spread4">रोशनी सूरज से ले के रात को देता रहा<br>था ज़मीं के इश्क़ में मैं चाँद था आज़ाद हूँ</p>
+<p data-poem="notebook-spread7" hidden>रूह जब थकने लगे तो काम बस इतना करो<br>पेड़ बनकर धूप खाओ पत्तियाँ पैदा करो</p>
+<p data-poem="notebook-spread1" hidden>सवाल था मिला मुझे कहाँ मेरा वजूद है<br>लगा जवाब ढूँढ़ने मैं लाजवाब बन गया</p>
+<p data-poem="notebook-spread5" hidden>वही मूवी, किताबें, चाँद, सूरज<br>मेरी तन्हाई वापिस आ गयी है</p>
+<p data-poem="notebook-spread6" hidden>सँवारें और कितना शक्ल ये बेहतर नहीं होती<br>चमक अंदर से आती है चमक ऊपर नहीं होती</p>
+<p data-poem="notebook-ten" hidden>घाव का इक नाम रख दे, बात कर, अपना बना<br>सामने इसके बिखर जब भी बिखर मरहम लगा</p>
+<p data-poem="notebook-spread2" hidden>रात है, गहरा समंदर, नाव है, तूफ़ान हैं<br>फ़ैसले आसान मौतें और भी आसान हैं</p>
+<p data-poem="notebook-nine" hidden>हर अमावस पे चन्द्रमा पे चुराई किरणें<br>पेड़-पौधों पे आईं तो रंग हरा निकला</p>
+<p data-poem="notebook-spread8" hidden>बहुत बेबाक दरिया था, समंदर का नज़रिया था<br>सफ़र पे साथ आया पर वो शायद मुड़ गया जल्दी</p>
+<p data-poem="notebook-spread4" hidden>रोकने आयीं मुझे मजबूरियाँ लाखों मगर<br>पास मेरे इल्म था ईजाद था आज़ाद हूँ</p>
+<p data-poem="notebook-spread7" hidden>कुनकुनी सी धूप हो और घास मिल जाये तुम्हें<br>बोझ कंधों से उतारो पीठ को सीधा करो</p>
+<p data-poem="notebook-spread1" hidden>चला निगाह की तरफ़ तो दर्द आब बन गया<br>समेटने लगा उसे तो बेहिसाब बन गया</p>
+</div>
+<div id="verseControls" role="group" aria-label="Couplet controls" hidden>
+<button aria-label="Previous couplet">←</button><span></span><button aria-label="Next couplet">→</button><button id="rotation"></button>
+</div>
+<a class="cta" id="readCouplet" href="read.html#notebook-spread4">Read this poem →</a><a class="more" href="poetry.html">All poetry ↗</a></div></section>
 <section class="wrap section"><div class="row"><h2>Selected works</h2><a href="poetry.html">Browse all →</a></div>
 <div class="picks"><a href="read.html#aham" class="eclipse"><small>01 &nbsp; / &nbsp; Aham Brahmasmi</small><strong lang="hi">अहं ब्रह्मास्मि</strong><p lang="hi">मैं श्याम-विवरों का विलय<br>मैं आदि, मैं अंतिम प्रलय</p><em>Read poem →</em></a>
 <a href="read.html#notebook-ten" class="lake"><small>02 &nbsp; / &nbsp; Waqt Ke Haathon</small><strong lang="hi">वक़्त के हाथों</strong><p lang="hi">घाव का इक नाम रख दे,<br>बात कर, अपना बना</p><em>Read poem →</em></a></div></section>
