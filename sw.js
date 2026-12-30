@@ -1,5 +1,5 @@
 const prefix = 'mukkamal-daftar-'
-const version = prefix + '14'
+const version = prefix + '15'
 const assets = ['./', './index.html', './style.css?v=14', './app.js?v=14', './poems.json?v=14',
   './stage.svg', './dusk.webp', './river.svg', './manifest.webmanifest', './192.png', './512.png']
 assets.push('./spread2.jpg', './spread4.jpg', './spread5.jpg', './nine.jpg', './nineb.jpg', './ten.jpg', './tenb.jpg', './spread1.jpg', './spread6.jpg', './spread7.jpg', './spread8.jpg')
