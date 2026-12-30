@@ -10,7 +10,18 @@ const worlds = [
   ['spark','#111c22','#ffc06e',.41,.55,'Stillness'],
   ['firefly','#0c211f','#ffdf77',.61,.21,'Forest'],
   ['leaf','#221916','#ffb06d',.68,.24,'River'],
-  ['dust','#122119','#ffdf85',.66,.12,'Forest']
+  ['dust','#122119','#ffdf85',.66,.12,'Forest'],
+  null,
+  ['firefly','#082026','#ffcf7a',.56,.27],
+  ['leaf','#241b11','#ffd070',.25,.55],
+  ['stars','#091724','#88daef',.50,.64],
+  ['dust','#2b1715','#ffac65',.63,.4],
+  ['rain','#0a1c24','#ffca77',.24,.55],
+  ['reflection','#211821','#ffb088',.44,.28],
+  ['dust','#241416','#ffaa68',.58,.36],
+  ['leaf','#0d231c','#ffda8e',.61,.26],
+  ['stars','#0b192d','#ffe0b4',.52,.25],
+  ['leaf','#271d12','#ffcf7e',.65,.32]
 ]
 
 function atmosphere(canvas, world) {
@@ -181,7 +192,7 @@ window.openScene = function(p,print,detail){
   scene.removeAttribute('aria-hidden')
   detail.querySelector('.woodcut')?.remove()
   const byline=detail.querySelector('small')
-  byline.textContent=p.excerpt?'नवीन चौरे  ·  अंश':'नवीन चौरे  ·  मुकम्मल'
+  byline.textContent=p.book ? 'नवीन चौरे  ·  गूँगों के गीत'+(p.excerpt?'  ·  अंश':'') : p.excerpt?'नवीन चौरे  ·  अंश':'नवीन चौरे  ·  मुकम्मल'
   byline.lang='hi'
   const lines=verse.textContent.trim().split(/\n\s*\n/).map(text=>element('span',text,'stanza'))
   verse.replaceChildren(...lines)

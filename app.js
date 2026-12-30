@@ -36,6 +36,16 @@ function element(tag, label, className) {
 
 
 const prints = {
+  'geet-khuda': ['12','Two figures across a river under a crescent moon'],
+  'geet-zid': ['13','A traveller with a sapling beneath a peepal tree'],
+  'geet-khwaab': ['14','A sea reflected in an eye with a luminous tear'],
+  'geet-banjare': ['15','A traveller on the riverbank at sunset'],
+  'geet-roshni': ['16','A lantern glowing along a rain-soaked lane'],
+  'geet-anurodh': ['17','A white crane and lotus blossoms under a copper moon'],
+  'geet-dar': ['18','A lone figure facing a giant shadow'],
+  'geet-hawa': ['19','Winds sweeping through the trees'],
+  'geet-kampan': ['20','Stars above the village'],
+  'geet-laga': ['21','A child flying a kite'],
   aham: ['00','A figure made of stars beneath a spiral galaxy'],
   'notebook-spread7': ['01','Resting in the sunlight under a tree'],
   'notebook-spread4': ['02','Birds escaping an open cage by moonlight'],
@@ -51,7 +61,7 @@ const prints = {
 function illustration(p, preview = false) {
   const [file, description] = prints[p.id]
   const art = element('img','','woodcut')
-  art.src = 'art/' + file + '.webp'
+  art.src = (Number(file)>=12 ? 'scenes/' : 'art/') + file + '.webp'
   art.alt = preview ? '' : description
   art.width = 504
   art.height = 248
@@ -59,14 +69,34 @@ function illustration(p, preview = false) {
   return art
 }
 
+const cardTints=['#081724','#12291f','#072434','#2e1b1a','#111f35','#08252d','#30161e','#1a252a','#102b27','#30201b','#18291a',null,'#092629','#31210d','#091d32','#381e19','#0d262f','#241931','#301a1b','#12251c','#0c1a30','#272014']
+
 function render() {
   if (!grid) return
   const q = clean($('query').value)
   grid.replaceChildren()
   const list = poems.filter(p => page === 'saved' ? saved.has(p.id) : page !== 'notebook' || p.images)
+  const geet = page==='poetry' && location.hash==='#geet'
+  if ($('collection')) {
+    $('collection').textContent=geet?'All poems ↩':'गूँगों के गीत →'
+    $('collection').href=geet?'#all':'#geet'
+  }
+  if(geet)list.sort((a,b)=>(a.pdfPage||999)-(b.pdfPage||999))
   for (const p of list) {
+    if(geet && p.book!=='geet') continue
     if (!clean([p.title,p.roman,p.text,p.excerpt].join(' ')).includes(q)) continue
-    const card = element('div','',p.id === 'aham' ? 'card feature' : 'card')
+    const card = element('div','',page==='notebook' ? 'card' : 'card feature')
+    let backdropLayer
+    if(page!=='notebook' && prints[p.id]) {
+      const code=prints[p.id][0]
+      const backdrop={ '00':'views/4.webp','04':'views/5.webp' }[code] || 'scenes/'+code+'.webp'
+      card.style.backgroundColor=cardTints[Number(code)] || '#0a1d2a'
+      card.setAttribute('data-art',code)
+      const layer=element('div','','painting')
+      layer.style.backgroundImage='url("'+backdrop+'")'
+      layer.setAttribute('aria-hidden','true')
+      backdropLayer=layer
+    }
     const open = element('a','','open')
     const title = element('strong',p.title)
     title.lang = 'hi'
@@ -97,6 +127,7 @@ function render() {
       if (page === 'saved') render()
     }
     card.append(open,heart)
+    if(backdropLayer) card.append(backdropLayer)
     grid.append(card)
   }
   if (!grid.children.length) {
@@ -217,7 +248,7 @@ function route() {
 
 async function load() {
   try {
-    const response = await fetch('./poems.json?v=5')
+    const response = await fetch('./poems.json?v=14')
     if (!response.ok) throw Error()
     poems = (await response.json()).naveen
     render()
@@ -231,7 +262,7 @@ async function load() {
 if (grid) $('query').oninput = render
 if (grid || $('poem')) {
   load()
-  addEventListener('hashchange',route)
+  addEventListener('hashchange',page==='poetry' ? render : route)
   addEventListener('pageshow',e => { if(e.persisted) {restore();render();route()} })
   addEventListener('storage',()=>{restore();render();route()})
 }
@@ -376,7 +407,7 @@ async function rotateCouplets() {
   const toggle = $("rotation")
   let slides = Array.from(verses.children)
   try {
-    const response = await fetch('./poems.json?v=5')
+    const response = await fetch('./poems.json?v=14')
     if (response.ok) {
       const selection = selectVerses((await response.json()).naveen)
       if (selection.length > 1) {

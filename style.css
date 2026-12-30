@@ -422,3 +422,58 @@ footer{background:linear-gradient(90deg,#081724ec,#091827ed),url(views/0.webp) c
  .index .igBanner{padding:28px 6%;background-position:center,60% 50%}
  .igBanner h2{max-width:6em}
 }
+
+/* Each poem carries its own illustration and a quieter view of the scene. */
+:is(.poetry,.saved) .card.feature{
+ background-image:none;border:0;box-shadow:0 9px 25px #11243217;
+ content-visibility:auto;contain-intrinsic-size:auto 232px
+}
+.painting{
+ position:absolute;inset:0 0 0 auto;width:53%;z-index:-1;
+ pointer-events:none;background:transparent center 45%/cover no-repeat;
+ mask-image:linear-gradient(90deg,transparent 0%,#0004 36%,black);
+ opacity:.5;transition:opacity .55s,transform 1.2s
+}
+.card[data-art="00"] .painting,.card[data-art="04"] .painting{width:64%;background-position:80% 40%}
+:is(.poetry,.saved) .feature .open{padding-block:30px;position:relative}
+.feature .open strong{color:#fff7e8;font-size:clamp(28px,2.35vw,36px);text-shadow:0 2px 8px #0008}
+.feature .open span,.feature .open em,.feature .open small{text-shadow:0 1px 5px #000}
+.feature .open span{color:#f8e3c4}
+.feature .heart{z-index:1;text-shadow:0 1px 6px #04111b}
+.feature .open em{width:fit-content}
+.feature:is(:hover,:focus-within) .painting{opacity:.65;transform:scale(1.045)}
+.poetry .mast:after{
+ content:'';position:absolute;pointer-events:none;inset:0;z-index:-1;
+ background:radial-gradient(circle at 64% 58%,#ffde8d 1px,transparent 3px),
+ radial-gradient(circle at 72% 27%,#fff0b3 1px,transparent 3px),
+ radial-gradient(circle at 86% 65%,#ffd783 1px,transparent 3px),
+ radial-gradient(circle at 54% 40%,#ffc682 1px,transparent 3px);
+ filter:drop-shadow(0 0 6px #ffb35a);opacity:.8
+}
+@keyframes riverLights{0%{transform:translate(-1%,4px);opacity:.2}55%{opacity:1}100%{transform:translate(1.5%,-12px);opacity:.45}}
+@keyframes inkRise{from{opacity:.4;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ .poetry .mast:after{animation:riverLights 5s ease-in-out alternate infinite}
+ @supports(animation-timeline:view()){
+  :is(.poetry,.saved) .feature{animation:inkRise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+ }
+}
+@media(max-width:760px){
+ :is(.poetry,.saved) .feature .open{padding:15px 15px 22px}
+ .feature .open span{font-size:16px}
+ .feature .heart{text-shadow:none}
+ .painting,.card[data-art] .painting{width:100%;height:67%;top:auto;bottom:0;opacity:.26;mask-image:linear-gradient(150deg,transparent 16%,#000 100%)}
+ .feature:is(:hover,:focus-within) .painting{opacity:.32}
+ :is(.poetry,.saved) .card.feature{contain-intrinsic-size:auto 400px}
+}
+@media(prefers-reduced-motion:reduce){.painting{transition:none}.feature:is(:hover,:focus-within) .painting{transform:none}}
+
+.cover.geetCover{background:linear-gradient(180deg,#04111bce,transparent 68%,#04111baa),url(scenes/12.webp) center/cover}
+.open .woodcut{aspect-ratio:504/248;object-fit:cover}
+.poetry .toolbar{flex-wrap:wrap;gap:16px}
+#collection{font:600 19px/1.6 var(--hi);margin-left:auto}
+@media(max-width:760px){#collection{margin-left:0}.poetry .toolbar input{flex-basis:100%}}
+@media(prefers-reduced-motion:no-preference){
+ .poetry .painting:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 82% 62%,#ffefa6 0 1px,transparent 2px),radial-gradient(circle at 73% 34%,#ffe399 1px,transparent 3px),radial-gradient(circle at 90% 78%,#ffdf85 1px,transparent 2px);filter:drop-shadow(0 0 5px #ffbc52);animation:riverLights 4.6s ease-in-out infinite alternate}
+ .poetry .feature:nth-child(even) .painting:after{animation-delay:-3s;animation-duration:6s}
+}
